@@ -60,6 +60,12 @@ def запустить(команды, папка, среда=None):
 
 
 def адрес_репозитория():
+    явный = [а.split("=", 1)[1] for а in sys.argv[1:] if а.startswith("--repo=")]
+    if явный:
+        части = явный[0].split("/")
+        if len(части) != 2:
+            raise SystemExit("--repo ждёт вид владелец/репозиторий")
+        return части[0], части[1]
     try:
         ссылка = запустить(["git", "remote", "get-url", "origin"], КОРЕНЬ)
     except SystemExit:
