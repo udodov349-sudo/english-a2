@@ -30,15 +30,16 @@ import sys
     "тесты",
     "tools",
     "docs",
-    "отчёты",
 ]
+
+# В схему не входят личные пути владельца — их нет на чистом клоне: `отчёты/`,
+# `AGENTS.local.md`, `.openhands/settings.local.json`, `материалы/`, `сборка/`.
+# Проверка обязана быть зелёной и в git-клоне, и на GitHub Actions.
 
 ОБЯЗАТЕЛЬНЫЕ_ФАЙЛЫ = [
     "AGENTS.md",
-    "AGENTS.local.md",
     ".mcp.json",
     ".openhands/settings.json",
-    ".openhands/settings.local.json",
     ".openhands/rules/code-style.md",
     ".openhands/rules/testing.md",
     ".openhands/rules/content.md",
