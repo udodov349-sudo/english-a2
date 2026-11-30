@@ -120,7 +120,21 @@ def выложить(папка, владелец, репозиторий, су�
     ссылка = запустить(["git", "remote", "get-url", "origin"], КОРЕНЬ)
     запустить(["git", "push", "--force", ссылка, "HEAD:refs/heads/gh-pages"], папка)
     print(f"готово: https://{владелец}.github.io/{репозиторий}/")
-    print("первая публикация: включите Pages — Settings → Pages → Branch: gh-pages / (root)")
+    print(состояние_страниц(владелец, репозиторий))
+
+
+def состояние_страниц(владелец, репозиторий):
+    import github_setup  # локально: github_setup сам импортирует publish
+
+    токен = os.environ.get("GITHUB_TOKEN")
+    if not токен:
+        return "Pages не проверены: нет GITHUB_TOKEN. Включить — Settings → Pages → ветка gh-pages"
+    код, ответ = github_setup.запрос("GET", f"/repos/{владелец}/{репозиторий}/pages", токен)
+    if код == 404:
+        return "Pages выключены: Settings → Pages → Deploy from a branch → gh-pages / (root)"
+    if код != 200:
+        return f"Pages: GitHub ответил {код}"
+    return f"Pages: {ответ.get('status', '?')}, источник {ответ.get('source', {}).get('branch', '?')}"
 
 
 def main():
