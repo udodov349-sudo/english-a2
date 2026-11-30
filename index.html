@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Английский">
+<title>Учёба по английскому</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%2312141a%22%2F%3E%0A%3Crect%20x%3D%2296%22%20y%3D%22132%22%20width%3D%22320%22%20height%3D%22248%22%20rx%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%236fa8ff%22%20stroke-width%3D%2218%22%2F%3E%0A%3Cpath%20d%3D%22M256%20132v248%22%20stroke%3D%22%236fa8ff%22%20stroke-width%3D%2214%22%2F%3E%0A%3Ctext%20x%3D%22176%22%20y%3D%22292%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2296%22%20font-weight%3D%22700%22%20fill%3D%22%23e8eaf0%22%20text-anchor%3D%22middle%22%3EA%3C%2Ftext%3E%0A%3Ctext%20x%3D%22336%22%20y%3D%22292%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2296%22%20font-weight%3D%22700%22%20fill%3D%22%23e8eaf0%22%20text-anchor%3D%22middle%22%3E%D0%91%3C%2Ftext%3E%0A%3C%2Fsvg%3E">
+<style>
+:root {
+  --bg: #12141a;
+  --card: #1c1f27;
+  --card-2: #232732;
+  --text: #e8eaf0;
+  --muted: #9aa1b1;
+  --accent: #6fa8ff;
+  --accent-2: #2b5fbf;
+  --ok: #4ac97e;
+  --danger: #ff6b6b;
+  --warn: #f0b849;
+  --border: #2c313d;
+  --radius: 14px;
+  --gap: 12px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { overflow-x: hidden; padding-bottom: 84px; }
+
+header.шапка {
+  padding: 16px 16px 8px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+header.шапка h1 { font-size: 20px; font-weight: 650; }
+header.шапка p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+}
+
+section.карточка {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: var(--gap);
+}
+
+section.карточка h2 { font-size: 16px; font-weight: 620; margin-bottom: 8px; }
+section.карточка h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+
+p.подпись { color: var(--muted); font-size: 13px; }
+p.шпаргалка { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+button, a.кнопка {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 560;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:active { transform: scale(0.99); }
+button.главная { background: var(--accent-2); border-color: var(--accent); }
+button.успех { background: #1f5c3c; border-color: var(--ok); }
+button.опасно { background: #5c2222; border-color: var(--danger); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+div.ряд {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+div.ряд > button { flex: 1 1 140px; width: auto; }
+
+label.метка { display: block; margin: 10px 0 4px; color: var(--muted); font-size: 13px; }
+
+input, textarea, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #15181f;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+textarea { min-height: 96px; resize: vertical; }
+input[type="file"] { padding: 8px; font-size: 13px; }
+
+div.слово-карточка {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+div.слово-карточка .en { font-size: 22px; font-weight: 650; }
+div.слово-карточка .мфа { color: var(--accent); font-size: 14px; }
+div.слово-карточка .пример { color: var(--muted); font-size: 14px; font-style: italic; }
+
+div.чипы { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+span.чип, a.чип {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #262b36;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+span.чип.важно { background: #4a2a2a; color: #ffb3b3; }
+span.чип.хорошо { background: #1f3d2c; color: #9fe3b9; }
+
+div.строка {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+div.строка:last-child { border-bottom: none; }
+
+div.ответ {
+  display: block;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: #191d25;
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+}
+div.ответ.ошибка { border-left-color: var(--danger); }
+div.ответ.успех { border-left-color: var(--ok); }
+
+nav.навигация {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: #171a21;
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 20;
+}
+
+nav.навигация button {
+  min-height: 56px;
+  width: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 2px;
+}
+
+nav.навигация button.активно { color: var(--accent); background: #1d2230; }
+
+@media (min-width: 900px) {
+  body { padding-bottom: 24px; padding-left: 220px; }
+  header.шапка, main { max-width: 760px; margin-left: 0; }
+  nav.навигация {
+    top: 0;
+    bottom: 0;
+    right: auto;
+    width: 220px;
+    grid-template-columns: 1fr;
+    grid-auto-rows: min-content;
+    gap: 4px;
+    border-top: none;
+    border-right: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  nav.навигация button {
+    flex: none;
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 15px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="корень"><header class="шапка"><h1>Учёба по английскому</h1><p>загрузка…</p></header></div>
+<script>window.КОНТЕНТ = {"слова": [{"en": "airport", "ru": "аэропорт", "частьРечи": "сущ.", "мфа": "/ˈeəpɔːt/", "русскимиБуквами": "ЭЭ-пот", "пример": "We arrived at the airport two hours early.", "переводПримера": "Мы приехали в аэропорт за два часа.", "тема": "путешествия"}, {"en": "ticket", "ru": "билет", "частьРечи": "сущ.", "мфа": "/ˈtɪkɪt/", "русскимиБуквами": "ТИ-кит", "пример": "I bought a ticket for the morning train.", "переводПримера": "Я купил билет на утренний поезд.", "тема": "путешествия"}, {"en": "luggage", "ru": "багаж", "частьРечи": "сущ.", "мфа": "/ˈlʌɡɪdʒ/", "русскимиБуквами": "ЛА-гидж", "пример": "My luggage is too heavy to carry.", "переводПримера": "Мой багаж слишком тяжёлый, чтобы нести.", "тема": "путешествия"}, {"en": "passport", "ru": "паспорт", "частьРечи": "сущ.", "мфа": "/ˈpɑːspɔːt/", "русскимиБуквами": "ПАС-пот", "пример": "Show your passport at the desk.", "переводПримера": "Покажите паспорт на стойке.", "тема": "путешествия"}, {"en": "flight", "ru": "рейс, полёт", "частьРечи": "сущ.", "мфа": "/flaɪt/", "русскимиБуквами": "флайт", "пример": "The flight takes three hours.", "переводПримера": "Полёт длится три часа.", "тема": "путешествия"}, {"en": "delay", "ru": "задержка", "частьРечи": "сущ.", "мфа": "/dɪˈleɪ/", "русскимиБуквами": "ди-ЛЕЙ", "пример": "There is a delay of forty minutes.", "переводПримера": "Задержка на сорок минут.", "тема": "путешествия"}, {"en": "platform", "ru": "платформа", "частьРечи": "сущ.", "мфа": "/ˈplætfɔːm/", "русскимиБуквами": "ПЛЭТ-форм", "пример": "The train leaves from platform six.", "переводПримера": "Поезд отправляется с шестой платформы.", "тема": "путешествия"}, {"en": "arrival", "ru": "прибытие", "частьРечи": "сущ.", "мфа": "/əˈraɪvl/", "русскимиБуквами": "э-РАЙ-вл", "пример": "The arrival time is on the screen.", "переводПримера": "Время прибытия на табло.", "тема": "путешествия"}, {"en": "departure", "ru": "отправление", "частьРечи": "сущ.", "мфа": "/dɪˈpɑːtʃə/", "русскимиБуквами": "ди-ПА-че", "пример": "Departure is at nine in the morning.", "переводПримера": "Отправление в девять утра.", "тема": "путешествия"}, {"en": "booking", "ru": "бронирование", "частьРечи": "сущ.", "мфа": "/ˈbʊkɪŋ/", "русскимиБуквами": "БУ-кинг", "пример": "I have a booking for two nights.", "переводПримера": "У меня бронь на две ночи.", "тема": "путешествия"}, {"en": "queue", "ru": "очередь", "частьРечи": "сущ.", "мфа": "/kjuː/", "русскимиБуквами": "кью", "пример": "The queue at the counter is long.", "переводПримера": "Очередь к стойке длинная.", "тема": "путешествия"}, {"en": "fare", "ru": "стоимость проезда", "частьРечи": "сущ.", "мфа": "/feə/", "русскимиБуквами": "фэа", "пример": "The bus fare is two euros.", "переводПримера": "Проезд на автобусе стоит два евро.", "тема": "путешествия"}, {"en": "journey", "ru": "поездка", "частьРечи": "сущ.", "мфа": "/ˈdʒɜːni/", "русскимиБуквами": "ДЖЁ-ни", "пример": "The journey home was quiet.", "переводПримера": "Поездка домой была спокойной.", "тема": "путешествия"}, {"en": "breakfast", "ru": "завтрак", "частьРечи": "сущ.", "мфа": "/ˈbrekfəst/", "русскимиБуквами": "БРЕК-фест", "пример": "Breakfast is included in the price.", "переводПримера": "Завтрак включён в цену.", "тема": "еда"}, {"en": "bill", "ru": "счёт", "частьРечи": "сущ.", "мфа": "/bɪl/", "русскимиБуквами": "бил", "пример": "Could we have the bill, please?", "переводПримера": "Можно нам счёт, пожалуйста?", "тема": "еда"}, {"en": "tip", "ru": "чаевые", "частьРечи": "сущ.", "мфа": "/tɪp/", "русскимиБуквами": "тип", "пример": "We left a small tip on the table.", "переводПримера": "Мы оставили небольшие чаевые на столе.", "тема": "еда"}, {"en": "order", "ru": "заказ; заказывать", "частьРечи": "сущ./гл.", "мфа": "/ˈɔːdə/", "русскимиБуквами": "О-да", "пример": "I would like to order a coffee.", "переводПримера": "Я хотел бы заказать кофе.", "тема": "еда"}, {"en": "waiter", "ru": "официант", "частьРечи": "сущ.", "мфа": "/ˈweɪtə/", "русскимиБуквами": "ВЕЙ-та", "пример": "The waiter brought us some water.", "переводПримера": "Официант принёс нам воды.", "тема": "еда"}, {"en": "menu", "ru": "меню", "частьРечи": "сущ.", "мфа": "/ˈmenjuː/", "русскимиБуквами": "МЕ-нью", "пример": "The menu has fish and pasta.", "переводПримера": "В меню есть рыба и паста.", "тема": "еда"}, {"en": "delicious", "ru": "очень вкусный", "частьРечи": "прил.", "мфа": "/dɪˈlɪʃəs/", "русскимиБуквами": "ди-ЛИ-шес", "пример": "The soup was really delicious.", "переводПримера": "Суп был действительно вкусный.", "тема": "еда"}, {"en": "spicy", "ru": "острый", "частьРечи": "прил.", "мфа": "/ˈspaɪsi/", "русскимиБуквами": "СПАЙ-си", "пример": "This sauce is too spicy for me.", "переводПримера": "Этот соус для меня слишком острый.", "тема": "еда"}, {"en": "neighbour", "ru": "сосед", "частьРечи": "сущ.", "мфа": "/ˈneɪbə/", "русскимиБуквами": "НЕЙ-ба", "пример": "Our neighbour helps us with the garden.", "переводПримера": "Наш сосед помогает нам с садом.", "тема": "быт"}, {"en": "laundry", "ru": "стирка", "частьРечи": "сущ.", "мфа": "/ˈlɔːndri/", "русскимиБуквами": "ЛОН-дри", "пример": "I do the laundry on Saturdays.", "переводПримера": "Я стираю по субботам.", "тема": "быт"}, {"en": "rent", "ru": "аренда, арендовать", "частьРечи": "сущ./гл.", "мфа": "/rent/", "русскимиБуквами": "рент", "пример": "The rent is paid at the start of the month.", "переводПримера": "Аренда платится в начале месяца.", "тема": "быт"}, {"en": "keys", "ru": "ключи", "частьРечи": "сущ.", "мфа": "/kiːz/", "русскимиБуквами": "киз", "пример": "I left the keys on the kitchen table.", "переводПримера": "Я оставил ключи на кухонном столе.", "тема": "быт"}, {"en": "repair", "ru": "ремонт, чинить", "частьРечи": "сущ./гл.", "мфа": "/rɪˈpeə/", "русскимиБуквами": "ри-ПЭА", "пример": "The repair will take two days.", "переводПримера": "Ремонт займёт два дня.", "тема": "быт"}, {"en": "appointment", "ru": "приём, запись", "частьРечи": "сущ.", "мфа": "/əˈpɔɪntmənt/", "русскимиБуквами": "э-ПОЙНТ-мент", "пример": "I have an appointment with the doctor.", "переводПримера": "У меня запись к врачу.", "тема": "здоровье"}, {"en": "medicine", "ru": "лекарство", "частьРечи": "сущ.", "мфа": "/ˈmedsn/", "русскимиБуквами": "МЕД-син", "пример": "Take this medicine after dinner.", "переводПримера": "Принимайте это лекарство после ужина.", "тема": "здоровье"}, {"en": "pharmacy", "ru": "аптека", "частьРечи": "сущ.", "мфа": "/ˈfɑːməsi/", "русскимиБуквами": "ФА-ма-си", "пример": "The pharmacy closes at eight.", "переводПримера": "Аптека закрывается в восемь.", "тема": "здоровье"}, {"en": "headache", "ru": "головная боль", "частьРечи": "сущ.", "мфа": "/ˈhedeɪk/", "русскимиБуквами": "ХЕД-эйк", "пример": "I have a bad headache today.", "переводПримера": "У меня сегодня сильно болит голова.", "тема": "здоровье"}, {"en": "insurance", "ru": "страховка", "частьРечи": "сущ.", "мфа": "/ɪnˈʃʊərəns/", "русскимиБуквами": "ин-ШУ-ренс", "пример": "Travel insurance is not expensive.", "переводПримера": "Страховка для поездки недорогая.", "тема": "здоровье"}], "грамматика": [{"id": "present-simple", "название": "Present Simple: что делаю обычно", "уровень": "A2", "правило": "Present Simple — про привычки, расписание и постоянные факты.\nУтверждение: I work. He works (к he, she, it добавляется -s).\nОтрицание: I do not work. She does not work.\nВопрос: Do you work? Does she work?\nМаркеры: every day, usually, often, never, on Mondays.", "упражнения": [{"вопрос": "She ___ at a bank.", "варианты": ["works", "work", "working"], "ответ": "works", "разбор": "She — третье лицо единственного числа, поэтому к глаголу добавляется -s."}, {"вопрос": "They ___ coffee in the morning.", "варианты": ["drinks", "drink", "drinking"], "ответ": "drink", "разбор": "They — множественное число: глагол без -s."}, {"вопрос": "Выберите вопрос к предложению «He lives in Rome».", "варианты": ["Does he live in Rome?", "Do he lives in Rome?", "Is he live in Rome?"], "ответ": "Does he live in Rome?", "разбор": "В вопросе с he используется does, а смысловой глагол теряет -s."}, {"вопрос": "I ___ not like cold weather.", "варианты": ["do", "does", "am"], "ответ": "do", "разбор": "С I отрицание строится через do not."}, {"вопрос": "Вставьте глагол: My brother ___ to work by bus.", "варианты": ["go", "goes", "going"], "ответ": "goes", "разбор": "My brother = he, значит goes."}, {"вопрос": "Какое слово-маркер подходит к Present Simple?", "варианты": ["yesterday", "every day", "right now"], "ответ": "every day", "разбор": "every day — регулярность; yesterday — прошлое, right now — момент речи."}, {"вопрос": "She ___ not speak French.", "варианты": ["do", "does", "is"], "ответ": "does", "разбор": "Для she отрицание через does not."}, {"вопрос": "Порядок слов: вопрос к «You play tennis».", "варианты": ["Do you play tennis?", "You do play tennis?", "Play you tennis?"], "ответ": "Do you play tennis?", "разбор": "Вопрос начинается со вспомогательного do, затем подлежащее и глагол."}]}, {"id": "past-simple-regular", "название": "Past Simple: правильные глаголы", "уровень": "A2", "правило": "Past Simple — законченное действие в прошлом.\nПравильные глаголы получают -ed: work → worked, play → played.\nОтрицание и вопрос строятся через did, а глагол возвращается в начальную форму: I did not work. Did you work?\nМаркеры: yesterday, last week, two days ago, in 2020.", "упражнения": [{"вопрос": "I ___ TV yesterday evening.", "варианты": ["watch", "watched", "watching"], "ответ": "watched", "разбор": "yesterday evening — законченное прошлое, правильный глагол получает -ed."}, {"вопрос": "We ___ not stay at home last night.", "варианты": ["did", "do", "was"], "ответ": "did", "разбор": "Отрицание в Past Simple строится через did not плюс начальная форма."}, {"вопрос": "Выберите верный вопрос в прошлом.", "варианты": ["Did you call him?", "Did you called him?", "Do you called him?"], "ответ": "Did you call him?", "разбор": "После did глагол стоит в начальной форме, без -ed."}, {"вопрос": "She ___ her keys yesterday.", "варианты": ["lose", "lost", "losed"], "ответ": "lost", "разбор": "lose — неправильный глагол, форма прошедшего времени lost."}, {"вопрос": "They ___ to the cinema last Friday.", "варианты": ["goed", "went", "go"], "ответ": "went", "разбор": "go — неправильный глагол, прошедшее время went."}, {"вопрос": "Какое слово-маркер подходит к Past Simple?", "варианты": ["now", "usually", "two days ago"], "ответ": "two days ago", "разбор": "two days ago указывает на законченный момент в прошлом."}, {"вопрос": "He ___ the door and left.", "варианты": ["close", "closed", "closing"], "ответ": "closed", "разбор": "Правильный глагол close получает -d: closed."}, {"вопрос": "Мы хотим сказать «Я не работал вчера».", "варианты": ["I did not work yesterday.", "I do not worked yesterday.", "I not worked yesterday."], "ответ": "I did not work yesterday.", "разбор": "did not + начальная форма, время уже выражено словом did."}]}], "сценарии": [{"id": "аэропорт-регистрация", "ситуация": "Стойка регистрации в аэропорту", "рольИИ": "сотрудник авиакомпании", "перваяРеплика": "Good morning! May I see your passport, please?", "цель": "сдать багаж и получить посадочный талон"}, {"id": "кафе-заказ", "ситуация": "Кафе, обед", "рольИИ": "официант", "перваяРеплика": "Hi! Are you ready to order?", "цель": "заказать блюдо и напиток, попросить счёт"}, {"id": "отель-заселение", "ситуация": "Ресепшен отеля", "рольИИ": "администратор отеля", "перваяРеплика": "Good evening. Do you have a booking with us?", "цель": "заселиться, узнать про завтрак и время выезда"}, {"id": "аптека", "ситуация": "Аптека, болит голова", "рольИИ": "фармацевт", "перваяРеплика": "Hello, how can I help you?", "цель": "объяснить, что болит, и купить лекарство"}], "дневник": [{"вопрос": "What did you do this morning?", "перевод": "Что вы делали сегодня утром?", "подсказка": "2–3 предложения в Past Simple"}, {"вопрос": "What do you usually eat for breakfast?", "перевод": "Что вы обычно едите на завтрак?", "подсказка": "Present Simple, маркер usually"}, {"вопрос": "Describe the way you go to work or to the shops.", "перевод": "Опишите, как вы добираетесь до работы или до магазина.", "подсказка": "by bus, on foot, take the metro"}, {"вопрос": "What did you buy last week?", "перевод": "Что вы купили на прошлой неделе?", "подсказка": "Past Simple, слова bought, found"}, {"вопрос": "Which season do you like most and why?", "перевод": "Какое время года вы любите больше всего и почему?", "подсказка": "because, I like … most"}, {"вопрос": "Tell me about your last trip.", "перевод": "Расскажите о своей последней поездке.", "подсказка": "куда, как долго, что понравилось"}, {"вопрос": "How do you plan your week?", "перевод": "Как вы планируете свою неделю?", "подсказка": "on Monday, every week, I try to"}, {"вопрос": "What food do you never order in a cafe?", "перевод": "Какое блюдо вы никогда не заказываете в кафе?", "подсказка": "never, too spicy, I prefer"}, {"вопрос": "What will you do this weekend?", "перевод": "Что вы будете делать на этих выходных?", "подсказка": "going to, this weekend"}, {"вопрос": "Describe a place in your city that you like.", "перевод": "Опишите место в вашем городе, которое вам нравится.", "подсказка": "there is, it is near, I often go"}], "миссии": [{"id": "миссия-заказ-еды", "неделя": 1, "задача": "Заказать еду в кафе по-английски", "шаги": ["Выучить 5 слов темы «еда»", "Проговорить заказ вслух три раза", "Пройти сценарий «кафе-заказ» с ИИ", "Записать одну фразу, которая далась труднее всего"]}, {"id": "миссия-аэропорт", "неделя": 2, "задача": "Пройти регистрацию в аэропорту", "шаги": ["Повторить слова темы «путешествия»", "Составить 6 фраз для стойки регистрации", "Пройти сценарий «аэропорт-регистрация» с ИИ", "Разобрать ошибки из блока «Лучше сказать»"]}, {"id": "миссия-отель", "неделя": 3, "задача": "Заселиться в отель и решить бытовой вопрос", "шаги": ["Выучить слова booking, breakfast, departure", "Пройти сценарий «отель-заселение»", "Попросить замену полотенца одной фразой", "Записать итог в дневник"]}, {"id": "миссия-аптека", "неделя": 4, "задача": "Объяснить проблему со здоровьем в аптеке", "шаги": ["Повторить слова темы «здоровье»", "Составить фразу «У меня болит голова уже два дня»", "Пройти сценарий «аптека»", "Проверить Past Simple в своих предложениях"]}], "тексты": [{"id": "первая-поездка", "название": "My first trip alone", "уровень": "A2", "слов": 0, "текст": "My first trip alone was to a small town by the sea. I was nineteen and I had very little money. I booked a room in a guest house near the station and took a night train. The journey lasted eight hours, but I could not sleep because the seat was hard. In the morning I walked to the beach with my heavy luggage and found that the guest house was closed until noon. I left my bag at a small cafe and ordered breakfast. The waiter spoke slowly and I understood almost everything. He also told me where to find the key. That day I learned three simple things: take less luggage, check the arrival time, and always ask for the price first. Now I plan every trip in the same calm way.", "вопросы": ["How old was the writer on the first trip?", "Where did the writer leave the bag?", "What three things did the writer learn?"]}, {"id": "английский-для-работы", "название": "English for my work", "уровень": "A2", "слов": 0, "текст": "I started learning English because of my work. Two years ago my company began to write letters to clients in other countries. At first I used a translator for every message, and the letters looked strange and cold. My manager said: write shorter and simpler, but write yourself. So I began to study twenty minutes every morning before work. I learned five new words a day and repeated them on the bus. I also listened to short news programmes and wrote down one sentence about each. After six months I wrote my first letter without a translator. It was not perfect, but the client understood everything and answered the same day. Now English is part of my normal working day, not a special project.", "вопросы": ["Why did the writer start learning English?", "How many new words did the writer learn a day?", "How long did it take to write the first letter without a translator?"]}]};</script>
+<script>
+/* Схема данных и общие помощники.
+   Работает и в браузере (window.Ядро.Схема), и в Node (require). */
+(function (корень, фабрика) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = фабрика();
+  } else {
+    корень.Ядро = корень.Ядро || {};
+    корень.Ядро.Схема = фабрика();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var ВЕРСИЯ_СХЕМЫ = 2;
+  var ИНТЕРВАЛЫ = [1, 3, 7, 14, 30];
+  var МАКС_РАУНД = 5;
+
+  function форматДаты(d) {
+    var м = String(d.getMonth() + 1).padStart(2, '0');
+    var д = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + м + '-' + д;
+  }
+
+  /* Полдень — чтобы переход на летнее время не съедал день. */
+  function разобратьДату(строка) {
+    var ч = String(строка || '').split('-').map(Number);
+    return new Date(ч[0], ч[1] - 1, ч[2], 12, 0, 0, 0);
+  }
+
+  var ШАБЛОН_ДАТЫ = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+  /* Годна только настоящая дата вида 2026-11-20: 2026-13-45 и «ерунда» не годятся. */
+  function датаГодна(значение) {
+    var совпало = ШАБЛОН_ДАТЫ.exec(String(значение === undefined || значение === null ? '' : значение));
+    if (!совпало) return false;
+    return форматДаты(разобратьДату(значение)) === совпало[0];
+  }
+
+  /* Любое значение → «ГГГГ-ММ-ДД». Битая дата не роняет расчёты, а заменяется запасной. */
+  function нормализоватьДату(значение, запас) {
+    if (датаГодна(значение)) return форматДаты(разобратьДату(значение));
+    var подставка = датаГодна(запас) ? запас : форматДаты(new Date());
+    return форматДаты(разобратьДату(подставка));
+  }
+
+  function сегодня() {
+    return форматДаты(new Date());
+  }
+
+  function добавитьДни(дата, n) {
+    var d = разобратьДату(дата);
+    if (isNaN(d.getTime())) d = разобратьДату(сегодня());
+    d.setDate(d.getDate() + Number(n || 0));
+    return форматДаты(d);
+  }
+
+  /* Сколько дней от «а» до «б»: б − а. Нечитаемая дата даёт 0, а не NaN. */
+  function разницаДней(а, б) {
+    var от = разобратьДату(а);
+    var до = разобратьДату(б);
+    if (isNaN(от.getTime()) || isNaN(до.getTime())) return 0;
+    return Math.round((до - от) / 86400000);
+  }
+
+  /* Пн = 0 … Вс = 6 */
+  function деньНедели(дата) {
+    var д = разобратьДату(дата);
+    if (isNaN(д.getTime())) д = разобратьДату(сегодня());
+    return (д.getDay() + 6) % 7;
+  }
+
+  function целое(значение, минимум, максимум, запас) {
+    var число = Number(значение);
+    if (!isFinite(число)) return запас;
+    return Math.min(максимум, Math.max(минимум, Math.round(число)));
+  }
+
+  function строкаИли(значение, запас) {
+    return typeof значение === 'string' ? значение : (запас || '');
+  }
+
+  function массивСтрок(значение) {
+    return Array.isArray(значение)
+      ? значение.filter(function (э) { return typeof э === 'string' && э.trim() !== ''; })
+      : [];
+  }
+
+  function массивОбъектов(значение) {
+    return Array.isArray(значение)
+      ? значение.filter(function (э) { return э && typeof э === 'object' && !Array.isArray(э); })
+      : [];
+  }
+
+  var ДНИ = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'];
+
+  function идСлова(en) {
+    return 'сл-' + String(en).trim().toLowerCase().replace(/\s+/g, '-');
+  }
+
+  function создатьСлово(данные, дата) {
+    var д = нормализоватьДату(дата);
+    var с = (данные && typeof данные === 'object') ? данные : {};
+    var en = String(с.en === undefined || с.en === null ? '' : с.en).trim();
+    return {
+      id: строкаИли(с.id) || идСлова(en),
+      en: en,
+      ru: строкаИли(с.ru),
+      частьРечи: строкаИли(с.частьРечи),
+      мфа: строкаИли(с.мфа),
+      русскимиБуквами: строкаИли(с.русскимиБуквами),
+      пример: строкаИли(с.пример),
+      переводПримера: строкаИли(с.переводПримера),
+      тема: строкаИли(с.тема, 'общее') || 'общее',
+      раунд: целое(с.раунд, 1, МАКС_РАУНД, 1),
+      срок: нормализоватьДату(с.срок, д),
+      провалы: целое(с.провалы, 0, 100000, 0),
+      провалыПодряд: целое(с.провалыПодряд, 0, 100000, 0),
+      трудное: Boolean(с.трудное),
+      знаю: Boolean(с.знаю),
+      создано: нормализоватьДату(с.создано, д)
+    };
+  }
+
+  function пустоеСостояние() {
+    return {
+      версияСхемы: ВЕРСИЯ_СХЕМЫ,
+      слова: [],
+      занятия: [],
+      ошибки: [],
+      тесты: [],
+      миссии: [],
+      оценкиИИ: [],
+      настройки: {
+        уровень: 'A2',
+        цель: 'путешествия и повседневное общение',
+        темы: ['путешествия', 'еда', 'быт'],
+        минутВДень: 20,
+        провайдер: 'deepseek',
+        модель: 'deepseek-chat',
+        baseUrl: 'https://api.deepseek.com/v1',
+        ключ: '',
+        запросовСегодня: 0,
+        датаСчётчика: ''
+      },
+      счётчикЗанятий: 0
+    };
+  }
+
+  /* Одна запись на слово: при повторе берём более продвинутую. */
+  function безПовторов(слова) {
+    var по = {};
+    слова.forEach(function (слово) {
+      var было = по[слово.id];
+      if (!было) {
+        по[слово.id] = слово;
+        return;
+      }
+      var лучше = слово.раунд > было.раунд || (слово.раунд === было.раунд && слово.срок > было.срок);
+      по[слово.id] = лучше ? слово : было;
+    });
+    return Object.keys(по).map(function (к) { return по[к]; });
+  }
+
+  /* Миграция без потери данных и без падений: мусор отбрасывается, недостающее дополняется. */
+  function мигрировать(состояние) {
+    var пусто = пустоеСостояние();
+    var вход = (состояние && typeof состояние === 'object' && !Array.isArray(состояние)) ? состояние : {};
+    var настройки = (вход.настройки && typeof вход.настройки === 'object' && !Array.isArray(вход.настройки))
+      ? вход.настройки
+      : {};
+
+    var с = Object.assign({}, пусто);
+    с.настройки = Object.assign({}, пусто.настройки, настройки);
+    с.настройки.уровень = строкаИли(с.настройки.уровень, 'A2') || 'A2';
+    с.настройки.цель = строкаИли(с.настройки.цель, пусто.настройки.цель);
+    с.настройки.темы = Array.isArray(настройки.темы) ? массивСтрок(настройки.темы) : пусто.настройки.темы;
+    с.настройки.минутВДень = целое(с.настройки.минутВДень, 5, 60, 20);
+    с.настройки.провайдер = строкаИли(с.настройки.провайдер, 'deepseek') || 'deepseek';
+    с.настройки.модель = строкаИли(с.настройки.модель, пусто.настройки.модель);
+    с.настройки.baseUrl = строкаИли(с.настройки.baseUrl, пусто.настройки.baseUrl);
+    с.настройки.ключ = строкаИли(с.настройки.ключ);
+    с.настройки.запросовСегодня = целое(с.настройки.запросовСегодня, 0, 100000, 0);
+    с.настройки.датаСчётчика = строкаИли(с.настройки.датаСчётчика);
+
+    с.слова = безПовторов(
+      массивОбъектов(вход.слова)
+        .map(function (слово) { return создатьСлово(слово); })
+        .filter(function (слово) { return слово.en !== ''; })
+    );
+    ['занятия', 'ошибки', 'тесты', 'миссии', 'оценкиИИ'].forEach(function (поле) {
+      с[поле] = массивОбъектов(вход[поле]);
+    });
+    с.счётчикЗанятий = целое(вход.счётчикЗанятий, 0, 1000000, 0);
+    с.версияСхемы = ВЕРСИЯ_СХЕМЫ;
+    return с;
+  }
+
+  /* Канонический вид: ключи по алфавиту, без пробелов. Одинаковые данные на любой машине. */
+  function канонический(obj) {
+    if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
+    if (Array.isArray(obj)) return '[' + obj.map(канонический).join(',') + ']';
+    return '{' + Object.keys(obj).sort().map(function (к) {
+      return JSON.stringify(к) + ':' + канонический(obj[к]);
+    }).join(',') + '}';
+  }
+
+  function хеш(строка) {
+    var h = 5381;
+    for (var i = 0; i < строка.length; i++) {
+      h = ((h << 5) + h + строка.charCodeAt(i)) | 0;
+    }
+    return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+  }
+
+  function контрольнаяСумма(obj) {
+    return хеш(канонический(obj));
+  }
+
+  var ЭКРАНИРОВАНИЕ = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+  function экранировать(текст) {
+    return String(текст === undefined || текст === null ? '' : текст)
+      .replace(/[&<>"']/g, function (символ) { return ЭКРАНИРОВАНИЕ[символ]; });
+  }
+
+  function ссылкаForvo(en) {
+    return 'https://forvo.com/word/' + encodeURIComponent(String(en).trim().toLowerCase()) + '/#en';
+  }
+
+  return {
+    ВЕРСИЯ_СХЕМЫ: ВЕРСИЯ_СХЕМЫ,
+    ИНТЕРВАЛЫ: ИНТЕРВАЛЫ,
+    МАКС_РАУНД: МАКС_РАУНД,
+    ДНИ: ДНИ,
+    форматДаты: форматДаты,
+    разобратьДату: разобратьДату,
+    датаГодна: датаГодна,
+    нормализоватьДату: нормализоватьДату,
+    сегодня: сегодня,
+    добавитьДни: добавитьДни,
+    разницаДней: разницаДней,
+    деньНедели: деньНедели,
+    идСлова: идСлова,
+    создатьСлово: создатьСлово,
+    пустоеСостояние: пустоеСостояние,
+    мигрировать: мигрировать,
+    канонический: канонический,
+    хеш: хеш,
+    контрольнаяСумма: контрольнаяСумма,
+    экранировать: экранировать,
+    ссылкаForvo: ссылкаForvo
+  };
+});
+
+
+/* Интервальное повторение: раунды 1→5 = 1, 3, 7, 14, 30 дней.
+   Правила — раздел 5 плана. Функции чистые: слово не меняется, возвращается копия. */
+(function (корень, фабрика) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = фабрика(require('./схема.js'));
+  } else {
+    корень.Ядро = корень.Ядро || {};
+    корень.Ядро.Повторение = фабрика(корень.Ядро.Схема);
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Схема) {
+  'use strict';
+
+  function интервалДля(раунд) {
+    var и = Схема.ИНТЕРВАЛЫ[Math.min(Math.max(раунд, 1), Схема.МАКС_РАУНД) - 1];
+    return и;
+  }
+
+  /* Верный ответ: раунд +1, показ по сроку нового раунда; после 5-го слово «знаю». */
+  function ответВерный(слово, дата) {
+    var д = дата || Схема.сегодня();
+    var новыйРаунд = (слово.раунд || 1) + 1;
+    var копия = Object.assign({}, слово);
+    копия.провалыПодряд = 0;
+    if (новыйРаунд > Схема.МАКС_РАУНД) {
+      копия.раунд = Схема.МАКС_РАУНД;
+      копия.знаю = true;
+      копия.срок = Схема.добавитьДни(д, 3650);
+    } else {
+      копия.раунд = новыйРаунд;
+      копия.знаю = false;
+      копия.срок = Схема.добавитьДни(д, интервалДля(новыйРаунд));
+    }
+    копия.трудное = false;
+    return копия;
+  }
+
+  /* Ошибка: раунд 1, показ завтра, провалов +1; два подряд — «трудное». */
+  function ответНеверный(слово, дата) {
+    var д = дата || Схема.сегодня();
+    var копия = Object.assign({}, слово);
+    копия.раунд = 1;
+    копия.знаю = false;
+    копия.срок = Схема.добавитьДни(д, 1);
+    копия.провалы = (слово.провалы || 0) + 1;
+    копия.провалыПодряд = (слово.провалыПодряд || 0) + 1;
+    if (копия.провалыПодряд >= 2) копия.трудное = true;
+    return копия;
+  }
+
+  function кПовторению(слова, дата) {
+    var д = дата || Схема.сегодня();
+    return слова
+      .filter(function (с) { return !с.знаю && с.срок <= д; })
+      .sort(function (а, б) {
+        if (Boolean(а.трудное) !== Boolean(б.трудное)) return а.трудное ? -1 : 1;
+        if (а.срок !== б.срок) return а.срок < б.срок ? -1 : 1;
+        return а.id < б.id ? -1 : 1;
+      });
+  }
+
+  function просроченные(слова, дата) {
+    return кПовторению(слова, дата).length;
+  }
+
+  function статистика(слова, дата) {
+    var д = дата || Схема.сегодня();
+    var итог = { всего: слова.length, знаю: 0, трудных: 0, кПовторению: 0, среднийРаунд: 0, суммаРаундов: 0 };
+    слова.forEach(function (с) {
+      if (с.знаю) итог.знаю += 1;
+      if (с.трудное) итог.трудных += 1;
+      if (!с.знаю && с.срок <= д) итог.кПовторению += 1;
+      итог.суммаРаундов += с.раунд || 1;
+    });
+    итог.среднийРаунд = слова.length ? Math.round((итог.суммаРаундов / слова.length) * 10) / 10 : 0;
+    delete итог.суммаРаундов;
+    return итог;
+  }
+
+  /* Применить ответ к состоянию: находит слово по id, возвращает новое состояние. */
+  function применитьОтвет(состояние, id, верно, дата) {
+    var слова = состояние.слова.map(function (с) {
+      if (с.id !== id) return с;
+      return верно ? ответВерный(с, дата) : ответНеверный(с, дата);
+    });
+    return Object.assign({}, состояние, { слова: слова });
+  }
+
+  return {
+    интервалДля: интервалДля,
+    ответВерный: ответВерный,
+    ответНеверный: ответНеверный,
+    кПовторению: кПовторению,
+    просроченные: просроченные,
+    статистика: статистика,
+    применитьОтвет: применитьОтвет
+  };
+});
+
+
+/* Сборка занятия дня: что повторять, какие слова новые, какое главное задание.
+   Правила — раздел 5 плана. */
+(function (корень, фабрика) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = фабрика(require('./схема.js'), require('./повторение.js'));
+  } else {
+    корень.Ядро = корень.Ядро || {};
+    корень.Ядро.День = фабрика(корень.Ядро.Схема, корень.Ядро.Повторение);
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Схема, Повторение) {
+  'use strict';
+
+  var ГЛАВНОЕ_ПО_ДНЮ = ['диалог', 'дневник', 'грамматика', 'текст', 'диалог', 'миссия', 'грамматика'];
+  var ОНЛАЙН_ВИДЫ = ['диалог', 'дневник', 'текст'];
+  var МАКС_ПРОСРОЧЕННЫХ = 15;
+  var МИН_НОВЫХ = 3;
+  var МАКС_НОВЫХ = 5;
+
+  function главноеПоДню(дата, номерЗанятия) {
+    if (номерЗанятия > 0 && номерЗанятия % 7 === 0) return 'тест';
+    return ГЛАВНОЕ_ПО_ДНЮ[Схема.деньНедели(дата)];
+  }
+
+  /* Выбор задания из контента: детерминированно по дате, чтобы день не менял задание при перезагрузке. */
+  function выбратьИз(список, дата) {
+    if (!Array.isArray(список) || список.length === 0) return null;
+    var индекс = parseInt(Схема.хеш(дата), 16) % список.length;
+    return список[индекс];
+  }
+
+  function новыеСлова(состояние, контент, дата, лимит) {
+    var знакомые = {};
+    состояние.слова.forEach(function (с) { знакомые[с.id] = true; });
+    var темы = (состояние.настройки && состояние.настройки.темы) || [];
+    var пул = (контент.слова || []).filter(function (с) {
+      var id = с.id || Схема.идСлова(с.en);
+      if (знакомые[id]) return false;
+      if (темы.length && темы.indexOf(с.тема) === -1) return false;
+      return true;
+    });
+    var сколько = Math.min(лимит, МАКС_НОВЫХ);
+    if (сколько < 1) сколько = 0;
+    return пул.slice(0, сколько).map(function (с) {
+      return Схема.создатьСлово(с, дата);
+    });
+  }
+
+  function собрать(параметры) {
+    var п = параметры || {};
+    var дата = п.дата || Схема.сегодня();
+    var состояние = п.состояние || Схема.пустоеСостояние();
+    var контент = п.контент || {};
+    var онлайн = п.онлайн !== false;
+    var номерЗанятия = п.номерЗанятия || (состояние.счётчикЗанятий || 0) + 1;
+
+    var повторение = Повторение.кПовторению(состояние.слова || [], дата);
+    var запас = п.лимитНовых === undefined ? МИН_НОВЫХ : п.лимитНовых;
+    if (повторение.length > МАКС_ПРОСРОЧЕННЫХ) запас = 0;
+    var новые = новыеСлова(состояние, контент, дата, запас);
+
+    var вид = главноеПоДню(дата, номерЗанятия);
+    var заменаОнлайн = false;
+    if (!онлайн && ОНЛАЙН_ВИДЫ.indexOf(вид) !== -1) {
+      вид = 'грамматика';
+      заменаОнлайн = true;
+    }
+
+    var задание = null;
+    var списокПоВиду = {
+      грамматика: контент.грамматика,
+      диалог: контент.сценарии,
+      дневник: контент.дневник,
+      текст: контент.тексты,
+      миссия: контент.миссии
+    };
+    if (вид === 'тест') {
+      /* Тест собирается из слов в приложении, отдельного задания в контенте ему не нужно. */
+      задание = { название: 'Тест' };
+    } else {
+      задание = выбратьИз(списокПоВиду[вид], дата);
+    }
+    /* Если нужного вида в контенте нет — берём ближайший доступный, чтобы день не остался пустым. */
+    if (!задание && вид !== 'тест') {
+      var порядок = ['грамматика', 'диалог', 'дневник', 'текст', 'миссия'];
+      for (var шаг = 0; шаг < порядок.length; шаг++) {
+        if (порядок[шаг] === вид) continue;
+        if (!онлайн && ОНЛАЙН_ВИДЫ.indexOf(порядок[шаг]) !== -1) continue;
+        var кандидат = выбратьИз(списокПоВиду[порядок[шаг]], дата);
+        if (кандидат) {
+          вид = порядок[шаг];
+          задание = кандидат;
+          break;
+        }
+      }
+    }
+
+    var минут = Math.min(
+      (состояние.настройки && состояние.настройки.минутВДень) || 20,
+      повторение.length * 1 + новые.length * 1 + 8 + 1
+    );
+
+    return {
+      дата: дата,
+      номер: номерЗанятия,
+      шаги: ['повторение', 'новое', 'главное', 'итог'],
+      повторение: повторение.map(function (с) { return с.id; }),
+      новые: новые,
+      главное: {
+        вид: вид,
+        задание: задание,
+        заменаОнлайн: заменаОнлайн,
+        пройдено: false
+      },
+      повторениеПройдено: false,
+      минут: минут,
+      закончено: false
+    };
+  }
+
+  /* День засчитан, только если пройдены повторение и главное задание. */
+  function деньЗасчитан(занятие) {
+    return Boolean(занятие && занятие.повторениеПройдено && занятие.главное && занятие.главное.пройдено);
+  }
+
+  function итог(занятие) {
+    if (!занятие) return '';
+    var строки = [];
+    строки.push('Повторено слов: ' + занятие.повторение.length + '.');
+    if (занятие.новые.length) {
+      строки.push('Новые слова: ' + занятие.новые.map(function (с) { return с.en; }).join(', ') + '.');
+    }
+    if (занятие.главное.заменаОнлайн) {
+      строки.push('Сегодня без разговора — не закреплено.');
+    }
+    if (!занятие.главное.задание) {
+      строки.push('Задание дня не нашлось в контенте — нужен запас.');
+    }
+    if (!деньЗасчитан(занятие)) {
+      строки.push('Занятие не закончено: день не засчитан.');
+    }
+    return строки.join(' ');
+  }
+
+  return {
+    ГЛАВНОЕ_ПО_ДНЮ: ГЛАВНОЕ_ПО_ДНЮ,
+    МАКС_ПРОСРОЧЕННЫХ: МАКС_ПРОСРОЧЕННЫХ,
+    главноеПоДню: главноеПоДню,
+    новыеСлова: новыеСлова,
+    собрать: собрать,
+    деньЗасчитан: деньЗасчитан,
+    итог: итог
+  };
+});
+
+
+/* Пакет переноса и резервная копия.
+   Правила — раздел 6 плана: ключ никогда не в пакете, без суммы пакет не грузится, слияние по id. */
+(function (корень, фабрика) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = фабрика(require('./схема.js'));
+  } else {
+    корень.Ядро = корень.Ядро || {};
+    корень.Ядро.Перенос = фабрика(корень.Ядро.Схема);
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Схема) {
+  'use strict';
+
+  var ВЕРСИЯ_ПАКЕТА = 1;
+  var ЗАПРЕЩЁННЫЕ_ПОЛЯ = ['ключ', 'ключGemini', 'ключИИ', 'apiKey', 'token'];
+
+  function безСекретов(объект) {
+    var копия = JSON.parse(JSON.stringify(объект));
+    (function чистить(узел) {
+      if (!узел || typeof узел !== 'object') return;
+      ЗАПРЕЩЁННЫЕ_ПОЛЯ.forEach(function (поле) { delete узел[поле]; });
+      Object.keys(узел).forEach(function (к) { чистить(узел[к]); });
+    })(копия);
+    return копия;
+  }
+
+  function создатьПакет(параметры) {
+    var п = параметры || {};
+    var состояние = п.состояние || Схема.пустоеСостояние();
+    var содержимое = {
+      слова: безСекретов(состояние.слова || []),
+      ошибки: безСекретов(состояние.ошибки || []),
+      оценкиИИ: безСекретов(состояние.оценкиИИ || []),
+      тесты: безСекретов(состояние.тесты || [])
+    };
+    return {
+      версия: ВЕРСИЯ_ПАКЕТА,
+      дата: п.дата || Схема.сегодня(),
+      откуда: п.откуда || 'тренажёр',
+      контрольнаяСумма: Схема.контрольнаяСумма(содержимое),
+      слова: содержимое.слова,
+      ошибки: содержимое.ошибки,
+      оценкиИИ: содержимое.оценкиИИ,
+      тесты: содержимое.тесты
+    };
+  }
+
+  function кодПакета(пакет) {
+    return 'ПАКЕТ-' + пакет.версия + '-' + пакет.контрольнаяСумма;
+  }
+
+  function содержимоеПакета(пакет) {
+    return {
+      слова: пакет.слова || [],
+      ошибки: пакет.ошибки || [],
+      оценкиИИ: пакет.оценкиИИ || [],
+      тесты: пакет.тесты || []
+    };
+  }
+
+  function проверитьПакет(пакет) {
+    if (!пакет || typeof пакет !== 'object') return { ок: false, причина: 'пакет пустой или не JSON' };
+    if (!пакет.контрольнаяСумма) return { ок: false, причина: 'в пакете нет контрольной суммы' };
+    if (пакет.версия !== ВЕРСИЯ_ПАКЕТА) {
+      return { ок: false, причина: 'версия пакета ' + пакет.версия + ', ожидается ' + ВЕРСИЯ_ПАКЕТА };
+    }
+    var сумма = Схема.контрольнаяСумма(содержимоеПакета(пакет));
+    if (сумма !== пакет.контрольнаяСумма) {
+      return { ок: false, причина: 'контрольная сумма не совпала: содержимое изменено или пакет обрезан' };
+    }
+    var текст = JSON.stringify(пакет);
+    for (var i = 0; i < ЗАПРЕЩЁННЫЕ_ПОЛЯ.length; i++) {
+      if (текст.indexOf('"' + ЗАПРЕЩЁННЫЕ_ПОЛЯ[i] + '"') !== -1) {
+        return { ок: false, причина: 'в пакете есть поле с ключом — такой пакет не принимается' };
+      }
+    }
+    return { ок: true, причина: 'пакет целый' };
+  }
+
+  function слитьСлова(текущие, входящие) {
+    var поId = {};
+    (текущие || []).forEach(function (с) {
+      if (с && typeof с === 'object' && с.id) поId[с.id] = с;
+    });
+    (входящие || []).forEach(function (с) {
+      if (!с || typeof с !== 'object' || !с.id) return;
+      var есть = поId[с.id];
+      if (!есть) {
+        поId[с.id] = с;
+        return;
+      }
+      /* Прогресс не откатывается: берём более поздний раунд и большее число провалов. */
+      поId[с.id] = Object.assign({}, есть, {
+        раунд: Math.max(есть.раунд || 1, с.раунд || 1),
+        провалы: Math.max(есть.провалы || 0, с.провалы || 0),
+        провалыПодряд: Math.max(есть.провалыПодряд || 0, с.провалыПодряд || 0),
+        трудное: Boolean(есть.трудное || с.трудное),
+        знаю: Boolean(есть.знаю || с.знаю),
+        срок: (есть.срок && с.срок) ? (есть.срок > с.срок ? есть.срок : с.срок) : (есть.срок || с.срок)
+      });
+    });
+    return Object.keys(поId).map(function (к) { return поId[к]; });
+  }
+
+  function слитьОшибки(текущие, входящие) {
+    var пошаблону = {};
+    (текущие || []).forEach(function (о) {
+      if (о && typeof о === 'object' && о.шаблон) пошаблону[о.шаблон] = о;
+    });
+    (входящие || []).forEach(function (о) {
+      if (!о || typeof о !== 'object' || !о.шаблон) return;
+      var есть = пошаблону[о.шаблон];
+      пошаблону[о.шаблон] = есть ? Object.assign({}, есть, {
+        раз: (есть.раз || 0) + (о.раз || 0),
+        исправлено: Boolean(есть.исправлено || о.исправлено)
+      }) : о;
+    });
+    return Object.keys(пошаблону).map(function (к) { return пошаблону[к]; });
+  }
+
+  function слитьОценки(текущие, входящие) {
+    var ключи = {};
+    (текущие || []).concat(входящие || []).forEach(function (о) {
+      if (!о || typeof о !== 'object') return;
+      ключи[о.дата + '|' + о.видЗанятия + '|' + о.ии] = о;
+    });
+    return Object.keys(ключи).map(function (к) { return ключи[к]; });
+  }
+
+  /* Тест без своего id узнаётся по дате и содержанию: повторный импорт не плодит записи. */
+  function ключТеста(т) {
+    if (т.ид) return 'и:' + т.ид;
+    return [
+      т.дата,
+      т.вид,
+      т.всегоВопросов,
+      т.верно,
+      Схема.хеш(Схема.канонический(т.ответы || []))
+    ].join('|');
+  }
+
+  function слитьТесты(текущие, входящие) {
+    var по = {};
+    (текущие || []).concat(входящие || []).forEach(function (т) {
+      if (!т || typeof т !== 'object') return;
+      var ключ = ключТеста(т);
+      if (!по[ключ]) по[ключ] = т;
+    });
+    return Object.keys(по).map(function (к) { return по[к]; });
+  }
+
+  function слить(состояние, пакет) {
+    var проверка = проверитьПакет(пакет);
+    if (!проверка.ок) return { ок: false, причина: проверка.причина, состояние: состояние };
+    return {
+      ок: true,
+      причина: 'слито',
+      состояние: Object.assign({}, состояние, {
+        слова: слитьСлова(состояние.слова || [], пакет.слова || []),
+        ошибки: слитьОшибки(состояние.ошибки || [], пакет.ошибки || []),
+        оценкиИИ: слитьОценки(состояние.оценкиИИ || [], пакет.оценкиИИ || []),
+        тесты: слитьТесты(состояние.тесты || [], пакет.тесты || [])
+      })
+    };
+  }
+
+  function создатьКопию(состояние) {
+    var чистое = безСекретов(состояние);
+    return {
+      вид: 'копия-тренажёра',
+      дата: Схема.сегодня(),
+      версияСхемы: Схема.ВЕРСИЯ_СХЕМЫ,
+      контрольнаяСумма: Схема.контрольнаяСумма(чистое),
+      данные: чистое
+    };
+  }
+
+  function загрузитьКопию(копия) {
+    if (!копия || копия.вид !== 'копия-тренажёра') {
+      return { ок: false, причина: 'это не файл копии', состояние: null };
+    }
+    var сумма = Схема.контрольнаяСумма(безСекретов(копия.данные));
+    if (сумма !== копия.контрольнаяСумма) {
+      return { ок: false, причина: 'копия повреждена: сумма не совпала', состояние: null };
+    }
+    return { ок: true, причина: 'копия загружена', состояние: Схема.мигрировать(копия.данные) };
+  }
+
+  return {
+    ВЕРСИЯ_ПАКЕТА: ВЕРСИЯ_ПАКЕТА,
+    безСекретов: безСекретов,
+    создатьПакет: создатьПакет,
+    кодПакета: кодПакета,
+    проверитьПакет: проверитьПакет,
+    слить: слить,
+    создатьКопию: создатьКопию,
+    загрузитьКопию: загрузитьКопию
+  };
+});
+
+
+/* Свой ИИ: OpenAI-совместимый /chat/completions.
+   Строгий JSON в ответе, мягкие отказы, без ключей в коде. */
+(function (корень, фабрика) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = фабрика(require('./схема.js'));
+  } else {
+    корень.Ядро = корень.Ядро || {};
+    корень.Ядро.ИИ = фабрика(корень.Ядро.Схема);
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Схема) {
+  'use strict';
+
+  var ПРОВАЙДЕРЫ = {
+    deepseek: { baseUrl: 'https://api.deepseek.com/v1', модель: 'deepseek-chat', название: 'DeepSeek' },
+    openrouter: { baseUrl: 'https://openrouter.ai/api/v1', модель: 'deepseek/deepseek-chat', название: 'OpenRouter' },
+    polza: { baseUrl: 'https://api.polza.ai/v1', модель: 'deepseek-chat', название: 'Polza' },
+    свой: { baseUrl: '', модель: '', название: 'Свой сервер' }
+  };
+
+  var МАКС_ИСПРАВЛЕНИЙ = 3;
+
+  var ВИДЫ = {
+    диалог: 'Проведи короткий ролевой диалог. Не перебивай длинными объяснениями.',
+    дневник: 'Отреагируй на короткий ответ ученика, мягко поправь и задай следующий вопрос.',
+    разбор: 'Разбери ответ ученика: что получилось, что нет, как сказать живее.',
+    объяснение: 'Объясни правило простым русским языком, коротко, с одним примером.'
+  };
+
+  function системныйПромпт(уровень, вид) {
+    return [
+      'Ты репетитор английского для взрослого ученика. Уровень ученика: ' + (уровень || 'A2') + '.',
+      'Вид задания: ' + (ВИДЫ[вид] || ВИДЫ.разбор),
+      'Правила: исправляй мягко и не больше трёх ошибок за ответ; не хвали за то, чего не было;',
+      'если не уверен в правиле — скажи «проверь у меня это место» вместо выдумки;',
+      'объяснения по-русски, английский только в примерах.',
+      'Ответь строго одним JSON без пояснений вокруг:',
+      '{"ответ": "", "исправления": [{"было": "", "стало": "", "почему": ""}],',
+      ' "лучшеСказать": [], "вопрос": "", "закреплено": [], "неЗакреплено": [], "уровень": "A1|A2|B1|B2"}'
+    ].join(' ');
+  }
+
+  /* Достаёт объект JSON даже из ```-блока или текста вокруг. */
+  function вырезатьJSON(текст) {
+    var с = String(текст || '').trim();
+    var начало = с.indexOf('{');
+    if (начало === -1) return null;
+    var глубина = 0;
+    var вСтроке = false;
+    var экранирован = false;
+    for (var i = начало; i < с.length; i++) {
+      var символ = с[i];
+      if (вСтроке) {
+        if (экранирован) экранирован = false;
+        else if (символ === '\\') экранирован = true;
+        else if (символ === '"') вСтроке = false;
+        continue;
+      }
+      if (символ === '"') { вСтроке = true; continue; }
+      if (символ === '{') глубина += 1;
+      if (символ === '}') {
+        глубина -= 1;
+        if (глубина === 0) return с.slice(начало, i + 1);
+      }
+    }
+    return null;
+  }
+
+  function строка(значение, запасное) {
+    return typeof значение === 'string' ? значение : (запасное || '');
+  }
+
+  function массивСтрок(значение) {
+    return Array.isArray(значение) ? значение.filter(function (э) { return typeof э === 'string'; }) : [];
+  }
+
+  function разобратьОтвет(текст) {
+    var кусок = вырезатьJSON(текст);
+    if (!кусок) return { ок: false, причина: 'в ответе нет JSON' };
+    var разобрано;
+    try {
+      разобрано = JSON.parse(кусок);
+    } catch (ошибка) {
+      return { ок: false, причина: 'JSON не разобрался: ' + ошибка.message };
+    }
+    var исправления = Array.isArray(разобрано.исправления) ? разобрано.исправления : [];
+    исправления = исправления
+      .filter(function (и) { return и && typeof и === 'object' && строка(и.было); })
+      .slice(0, МАКС_ИСПРАВЛЕНИЙ)
+      .map(function (и) {
+        return {
+          было: строка(и.было),
+          стало: строка(и.стало),
+          почему: строка(и.почему)
+        };
+      });
+    return {
+      ок: true,
+      данные: {
+        ответ: строка(разобрано.ответ),
+        исправления: исправления,
+        лучшеСказать: массивСтрок(разобрано.лучшеСказать).slice(0, 3),
+        вопрос: строка(разобрано.вопрос),
+        закреплено: массивСтрок(разобрано.закреплено),
+        неЗакреплено: массивСтрок(разобрано.неЗакреплено),
+        уровень: строка(разобрано.уровень, 'A2')
+      }
+    };
+  }
+
+  function адрес(настройки) {
+    var провайдер = ПРОВАЙДЕРЫ[настройки.провайдер] || ПРОВАЙДЕРЫ.свой;
+    var baseUrl = (настройки.baseUrl || провайдер.baseUrl || '').replace(/\/+$/, '');
+    if (!baseUrl) return '';
+    return baseUrl + '/chat/completions';
+  }
+
+  function тело(настройки, вид, текст, уровень, безФормата) {
+    var провайдер = ПРОВАЙДЕРЫ[настройки.провайдер] || ПРОВАЙДЕРЫ.свой;
+    var данные = {
+      model: настройки.модель || провайдер.модель,
+      temperature: 0.4,
+      messages: [
+        { role: 'system', content: системныйПромпт(уровень || настройки.уровень, вид) },
+        { role: 'user', content: String(текст || '') }
+      ]
+    };
+    if (!безФормата) данные.response_format = { type: 'json_object' };
+    return данные;
+  }
+
+  function понятнаяОшибка(код, текст) {
+    if (код === 401 || код === 403) return 'Ключ не подошёл. Проверьте его в Настройках.';
+    if (код === 429) return 'Лимит запросов на сегодня. Продолжим офлайн, разговор вернётся позже.';
+    if (код >= 500) return 'Сервис ИИ сейчас недоступен. Занятие продолжится офлайн.';
+    if (!код) return 'Нет связи с ИИ. Проверьте интернет — занятие продолжится офлайн.';
+    return 'ИИ ответил ошибкой ' + код + '. ' + String(текст || '').slice(0, 200);
+  }
+
+  /* спросить({ вид, текст, уровень, настройки, запрос }) → Promise<{ок, данные|ошибка, код}> */
+  async function спросить(параметры) {
+    var п = параметры || {};
+    var настройки = п.настройки || {};
+    var запрос = п.запрос || (typeof fetch === 'function' ? fetch : null);
+    if (!запрос) return { ок: false, ошибка: 'нет функции запроса', код: 0 };
+    var url = адрес(настройки);
+    if (!url) return { ок: false, ошибка: 'не задан адрес ИИ в Настройках', код: 0 };
+    if (!настройки.ключ) return { ок: false, ошибка: 'не задан ключ ИИ в Настройках', код: 401 };
+
+    var попытка = 0;
+    var последняя = null;
+    var безФормата = false;
+    while (попытка < 2) {
+      попытка += 1;
+      var ответ;
+      try {
+        ответ = await запрос(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + настройки.ключ
+          },
+          body: JSON.stringify(тело(настройки, п.вид, п.текст, п.уровень, безФормата))
+        });
+      } catch (ошибкаСети) {
+        return { ок: false, ошибка: понятнаяОшибка(0), код: 0 };
+      }
+      var текстОтвета = '';
+      try {
+        текстОтвета = await ответ.text();
+      } catch (е) {
+        текстОтвета = '';
+      }
+      if (!ответ.ok) {
+        /* Часть OpenAI-совместимых серверов не знает response_format — повторяем без него. */
+        if (!безФормата && (ответ.status === 400 || ответ.status === 422) && /response_format|json_object|response format/i.test(текстОтвета)) {
+          безФормата = true;
+          попытка = 0;
+          continue;
+        }
+        return { ок: false, ошибка: понятнаяОшибка(ответ.status, текстОтвета), код: ответ.status };
+      }
+      var содержимое = '';
+      try {
+        var разбор = JSON.parse(текстОтвета);
+        содержимое = (разбор.choices && разбор.choices[0] && разбор.choices[0].message && разбор.choices[0].message.content) || '';
+      } catch (е) {
+        содержимое = текстОтвета;
+      }
+      var разобрано = разобратьОтвет(содержимое);
+      if (разобрано.ок) return { ок: true, данные: разобрано.данные, код: 200 };
+      последняя = разобрано.причина;
+    }
+    return { ок: false, ошибка: 'Не смог разобрать ответ ИИ, попробуй ещё. (' + последняя + ')', код: 200 };
+  }
+
+  function проверитьКлюч(настройки, запрос) {
+    return спросить({
+      вид: 'объяснение',
+      текст: 'Скажи одно короткое предложение по-английски про погоду и верни JSON.',
+      уровень: 'A1',
+      настройки: настройки,
+      запрос: запрос
+    });
+  }
+
+  /* Счётчик запросов за день: показывается на экране «Прогресс». */
+  function учестьЗапрос(настройки, дата) {
+    var д = дата || Схема.сегодня();
+    var копия = Object.assign({}, настройки);
+    if (копия.датаСчётчика !== д) {
+      копия.датаСчётчика = д;
+      копия.запросовСегодня = 0;
+    }
+    копия.запросовСегодня = (копия.запросовСегодня || 0) + 1;
+    return копия;
+  }
+
+  return {
+    ПРОВАЙДЕРЫ: ПРОВАЙДЕРЫ,
+    МАКС_ИСПРАВЛЕНИЙ: МАКС_ИСПРАВЛЕНИЙ,
+    системныйПромпт: системныйПромпт,
+    вырезатьJSON: вырезатьJSON,
+    разобратьОтвет: разобратьОтвет,
+    адрес: адрес,
+    тело: тело,
+    понятьОшибку: понятнаяОшибка,
+    спросить: спросить,
+    проверитьКлюч: проверитьКлюч,
+    учестьЗапрос: учестьЗапрос
+  };
+});
+
+
+/* Хранилище состояния: IndexedDB, при недоступности — localStorage.
+   Одна запись: ключ «состояние». */
+(function (корень) {
+  'use strict';
+
+  var БАЗА = 'учёба-английский';
+  var ХРАНИЛИЩЕ = 'данные';
+  var КЛЮЧ = 'состояние';
+
+  function открыть() {
+    return new Promise(function (готово, отказ) {
+      if (typeof indexedDB === 'undefined') return отказ(new Error('нет IndexedDB'));
+      var запрос = indexedDB.open(БАЗА, 1);
+      запрос.onupgradeneeded = function () {
+        запрос.result.createObjectStore(ХРАНИЛИЩЕ);
+      };
+      запрос.onsuccess = function () { готово(запрос.result); };
+      запрос.onerror = function () { отказ(запрос.error || new Error('база не открылась')); };
+    });
+  }
+
+  function изЛокальногоХранилища() {
+    try {
+      var сырое = localStorage.getItem(БАЗА);
+      return сырое ? JSON.parse(сырое) : null;
+    } catch (ошибка) {
+      return null;
+    }
+  }
+
+  function прочитать() {
+    return открыть().then(function (база) {
+      return new Promise(function (готово, отказ) {
+        var сделка = база.transaction(ХРАНИЛИЩЕ, 'readonly');
+        var запрос = сделка.objectStore(ХРАНИЛИЩЕ).get(КЛЮЧ);
+        запрос.onsuccess = function () { готово(запрос.result || null); };
+        запрос.onerror = function () { отказ(запрос.error); };
+      });
+    }).then(function (избазы) {
+      /* IndexedDB могла открыться пустой после сбоя — тогда подхватываем откатную копию. */
+      return избазы || изЛокальногоХранилища();
+    }).catch(изЛокальногоХранилища);
+  }
+
+  function записать(состояние) {
+    var текст = '';
+    try { текст = JSON.stringify(состояние); } catch (ошибка) { текст = ''; }
+    return открыть().then(function (база) {
+      return new Promise(function (готово, отказ) {
+        var сделка = база.transaction(ХРАНИЛИЩЕ, 'readwrite');
+        сделка.objectStore(ХРАНИЛИЩЕ).put(состояние, КЛЮЧ);
+        сделка.oncomplete = function () { готово(true); };
+        сделка.onerror = function () { отказ(сделка.error); };
+      });
+    }).catch(function () {
+      try {
+        localStorage.setItem(БАЗА, текст);
+        return true;
+      } catch (ошибка) {
+        return false;
+      }
+    });
+  }
+
+  function стереть() {
+    return открыть().then(function (база) {
+      return new Promise(function (готово) {
+        var сделка = база.transaction(ХРАНИЛИЩЕ, 'readwrite');
+        сделка.objectStore(ХРАНИЛИЩЕ).delete(КЛЮЧ);
+        сделка.oncomplete = function () { готово(true); };
+        сделка.onerror = function () { готово(false); };
+      });
+    }).catch(function () {
+      try {
+        localStorage.removeItem(БАЗА);
+        return true;
+      } catch (ошибка) {
+        return false;
+      }
+    });
+  }
+
+  /* Просим браузер не вытеснять данные — защита от чистки Safari. */
+  function попроситьПостоянство() {
+    if (navigator.storage && navigator.storage.persist) {
+      return navigator.storage.persist().catch(function () { return false; });
+    }
+    return Promise.resolve(false);
+  }
+
+  function занято() {
+    if (navigator.storage && navigator.storage.estimate) {
+      return navigator.storage.estimate().then(function (оценка) {
+        return оценка.usage || 0;
+      }).catch(function () { return 0; });
+    }
+    return Promise.resolve(0);
+  }
+
+  корень.Хранилище = {
+    прочитать: прочитать,
+    записать: записать,
+    стереть: стереть,
+    попроситьПостоянство: попроситьПостоянство,
+    занято: занято
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+
+/* Приложение: экраны, занятие дня, карточки, разговор, прогресс, настройки.
+   Зависит от: Ядро (схема, повторение, день, перенос, ии), Хранилище, КОНТЕНТ. */
+(function () {
+  'use strict';
+
+  var С = window.Ядро.Схема;
+  var П = window.Ядро.Повторение;
+  var Д = window.Ядро.День;
+  var Пер = window.Ядро.Перенос;
+  var ИИ = window.Ядро.ИИ;
+  var Контент = window.КОНТЕНТ;
+
+  var корень = document.getElementById('корень');
+  var состояние = null;
+  var экран = 'сегодня';
+  var занятие = null;
+  var шаг = 'повторение';
+  var карточка = 0;
+  var открытПеревод = false;
+  var сообщение = { текст: '', вид: '' };
+  var поиск = '';
+  var открытаяТема = null;
+  var граммОтвет = '';
+  var тест = null;
+  var диалог = { сценарий: null, история: [], ответ: null, текст: '' };
+
+  function эх(значение) { return С.экранировать(значение); }
+
+  function сказать(текст, вид) {
+    сообщение = { текст: текст || '', вид: вид || '' };
+  }
+
+  var предупредилиОСохранении = false;
+
+  function сохранить() {
+    if (!состояние) return Promise.resolve(false);
+    return window.Хранилище.записать(состояние).then(function (ок) {
+      if (!ок && !предупредилиОСохранении) {
+        предупредилиОСохранении = true;
+        сказать('Браузер не дал сохранить прогресс — он живёт до закрытия вкладки. Освободите место на устройстве.', 'ошибка');
+      }
+      return ок;
+    });
+  }
+
+  function найтиСлово(id) {
+    return (состояние.слова || []).filter(function (с) { return с.id === id; })[0] || null;
+  }
+
+  function всеУпражнения() {
+    var итог = [];
+    (Контент.грамматика || []).forEach(function (тема) {
+      (тема.упражнения || []).forEach(function (упр, номер) {
+        итог.push({ тема: тема.название, темаId: тема.id, номер: номер, упр: упр });
+      });
+    });
+    return итог;
+  }
+
+  /* ---------- экраны ---------- */
+
+  function шапка() {
+    return '<header class="шапка"><h1>Учёба по английскому</h1><p>' +
+      эх(состояние.настройки.уровень) + ' · ' + эх(состояние.настройки.цель) + '</p></header>';
+  }
+
+  function навигация() {
+    var пункты = [
+      ['сегодня', 'Сегодня'],
+      ['слова', 'Слова'],
+      ['грамматика', 'Грамматика'],
+      ['разговор', 'Разговор'],
+      ['прогресс', 'Прогресс'],
+      ['настройки', 'Настройки']
+    ];
+    return '<nav class="навигация">' + пункты.map(function (п) {
+      return '<button data-д="экран" data-п="' + п[0] + '"' + (экран === п[0] ? ' class="активно"' : '') + '>' + п[1] + '</button>';
+    }).join('') + '</nav>';
+  }
+
+  function блокСообщения() {
+    if (!сообщение.текст) return '';
+    return '<div class="ответ ' + (сообщение.вид === 'ошибка' ? 'ошибка' : (сообщение.вид === 'успех' ? 'успех' : '')) + '">' +
+      эх(сообщение.текст) + '</div>';
+  }
+
+  function экранСегодня() {
+    if (!занятие) {
+      var просрочено = П.просроченные(состояние.слова, С.сегодня());
+      return блокСообщения() +
+        '<section class="карточка"><h2>Занятие дня</h2>' +
+        '<p class="подпись">Повторение: ' + просрочено + ' слов. Новых: до ' + 3 + '. Главное задание — по дню недели.</p>' +
+        '<div class="ряд"><button class="главная" data-д="начать">Начать занятие</button></div>' +
+        '</section>' +
+        '<section class="карточка"><h2>Коротко</h2>' +
+        '<div class="строка"><span>Занятий подряд</span><b>' + подряд() + '</b></div>' +
+        '<div class="строка"><span>Слов в словаре</span><b>' + состояние.слова.length + '</b></div>' +
+        '<div class="строка"><span>Знаю уверенно</span><b>' + П.статистика(состояние.слова, С.сегодня()).знаю + '</b></div>' +
+        '</section>';
+    }
+
+    var шаги = {
+      повторение: шагПовторение(),
+      новое: шагНовое(),
+      главное: шагГлавное(),
+      итог: шагИтог()
+    };
+    return блокСообщения() + шаги[шаг];
+  }
+
+  function шагПовторение() {
+    var слова = занятие.повторение.map(найтиСлово).filter(Boolean);
+    if (карточка >= слова.length) {
+      return '<section class="карточка"><h2>Повторение пройдено</h2><p class="подпись">Слов: ' + слова.length + '.</p>' +
+        '<div class="ряд"><button class="главная" data-д="шаг" data-п="новое">Дальше: новые слова</button></div></section>';
+    }
+    var слово = слова[карточка];
+    var тело = '<section class="карточка"><h2>Повторение ' + (карточка + 1) + ' из ' + слова.length + '</h2>' +
+      '<div class="слово-карточка"><div class="en">' + эх(слово.en) + '</div>' +
+      '<div class="мфа">' + эх(слово.мфа) + ' · ' + эх(слово.русскимиБуквами) + '</div>' +
+      (открытПеревод
+        ? '<div>' + эх(слово.ru) + '</div><div class="пример">' + эх(слово.пример) + '<br>' + эх(слово.переводПримера) + '</div>'
+        : '<p class="подпись">Вспомните перевод и нажмите «Показать».</p>') +
+      '</div>';
+    if (!открытПеревод) {
+      тело += '<div class="ряд"><button class="главная" data-д="показать">Показать перевод</button></div>';
+    } else {
+      тело += '<div class="ряд"><button class="успех" data-д="ответ" data-п="помню">Помню</button>' +
+        '<button class="опасно" data-д="ответ" data-п="забыл">Забыл</button></div>';
+    }
+    return тело + '</section>';
+  }
+
+  function шагНовое() {
+    if (!занятие.новые.length) {
+      return '<section class="карточка"><h2>Новых слов сегодня нет</h2>' +
+        '<p class="подпись">Либо запас пуст, либо много просроченного — сначала повторение.</p>' +
+        '<div class="ряд"><button class="главная" data-д="шаг" data-п="главное">Дальше: главное задание</button></div></section>';
+    }
+    return '<section class="карточка"><h2>Новые слова</h2>' +
+      занятие.новые.map(function (с) {
+        return '<div class="слово-карточка"><div class="en">' + эх(с.en) + '</div>' +
+          '<div class="мфа">' + эх(с.мфа) + ' · ' + эх(с.русскимиБуквами) + '</div>' +
+          '<div>' + эх(с.ru) + '</div>' +
+          '<div class="пример">' + эх(с.пример) + '<br>' + эх(с.переводПримера) + '</div>' +
+          '<div class="чипы"><a class="чип" href="' + эх(С.ссылкаForvo(с.en)) + '" target="_blank" rel="noopener">произношение Forvo</a></div>' +
+          '</div>';
+      }).join('') +
+      '<div class="ряд"><button class="главная" data-д="шаг" data-п="главное">Дальше: главное задание</button></div></section>';
+  }
+
+  function шагГлавное() {
+    var главное = занятие.главное;
+    var шапка = '<section class="карточка"><h2>Главное задание: ' + эх(названиеВида(главное.вид)) + '</h2>' +
+      (главное.заменаОнлайн ? '<p class="подпись">Интернета нет — вместо разговора грамматика. Сегодня без разговора — не закреплено.</p>' : '') +
+      '</section>';
+
+    if (главное.вид === 'тест') return шапка + бллокТеста();
+
+    var задание = главное.задание;
+    if (!задание) {
+      return шапка + '<section class="карточка"><p class="подпись">Задание не нашлось в контенте. Нужно пополнить запас.</p>' +
+        '<div class="ряд"><button class="главная" data-д="пройдено">Отметить и перейти к итогу</button></div></section>';
+    }
+    if (главное.вид === 'грамматика') return шапка + блокГрамматики(задание);
+    return шапка + блокРазговора(главное.вид, задание);
+  }
+
+  function названиеВида(вид) {
+    var названия = { диалог: 'диалог', дневник: 'дневник', грамматика: 'грамматика', текст: 'текст и пересказ', миссия: 'миссия', тест: 'тест' };
+    return названия[вид] || вид;
+  }
+
+  function блокГрамматики(тема) {
+    var упражнения = тема.упражнения || [];
+    if (!упражнения.length) {
+      return '<section class="карточка"><p class="подпись">В теме нет упражнений.</p>' +
+        '<div class="ряд"><button class="главная" data-д="пройдено">Отметить и перейти к итогу</button></div></section>';
+    }
+    if (!занятие.главное.номер) занятие.главное.номер = 0;
+    var номер = занятие.главное.номер;
+    if (номер >= упражнения.length) {
+      return '<section class="карточка"><h3>Тема пройдена</h3><p class="подпись">Упражнений: ' + упражнения.length + '.</p>' +
+        '<div class="ряд"><button class="главная" data-д="пройдено">Отметить и перейти к итогу</button></div></section>';
+    }
+    var упр = упражнения[номер];
+    var html = '<section class="карточка"><h3>' + эх(тема.название) + '</h3>' +
+      '<p class="подпись">' + эх(тема.правило).replace(/\n/g, '<br>') + '</p></section>' +
+      '<section class="карточка"><h3>Упражнение ' + (номер + 1) + ' из ' + упражнения.length + '</h3>' +
+      '<div>' + эх(упр.вопрос) + '</div><div class="ряд">';
+    (упр.варианты || []).forEach(function (вариант, индекс) {
+      html += '<button data-д="грамм" data-п="' + индекс + '">' + эх(вариант) + '</button>';
+    });
+    html += '</div>';
+    if (граммОтвет) {
+      var верно = граммОтвет === упр.ответ;
+      html += '<div class="ответ ' + (верно ? 'успех' : 'ошибка') + '">' +
+        (верно ? 'Верно. ' : 'Правильный ответ: ' + эх(упр.ответ) + '. ') + эх(упр.разбор) + '</div>' +
+        '<div class="ряд"><button class="главная" data-д="грамм-дальше">Следующее упражнение</button></div>';
+    }
+    return html + '</section>';
+  }
+
+  function блокРазговора(вид, задание) {
+    var html = '';
+    if (вид === 'диалог') {
+      html += '<section class="карточка"><h3>' + эх(задание.ситуация) + '</h3>' +
+        '<p class="подпись">Вы — гость. ИИ — ' + эх(задание.рольИИ) + '. Цель: ' + эх(задание.цель) + '.</p>' +
+        '<div class="ответ">' + эх(задание.перваяРеплика) + '</div></section>';
+    } else if (вид === 'дневник') {
+      html += '<section class="карточка"><h3>Вопрос дня</h3><div>' + эх(задание.вопрос) + '</div>' +
+        '<p class="подпись">' + эх(задание.перевод) + ' · ' + эх(задание.подсказка) + '</p></section>';
+    } else if (вид === 'текст') {
+      html += '<section class="карточка"><h3>' + эх(задание.название) + '</h3>' +
+        '<p class="подпись">' + эх(задание.текст) + '</p>' +
+        '<h3 style="margin-top:10px">Перескажите своими словами</h3></section>';
+    } else if (вид === 'миссия') {
+      html += '<section class="карточка"><h3>Миссия недели</h3><div>' + эх(задание.задача) + '</div>' +
+        '<p class="подпись">' + (задание.шаги || []).map(эх).join(' → ') + '</p></section>';
+    }
+
+    html += '<section class="карточка"><label class="метка">Ваш ответ по-английски</label>' +
+      '<textarea id="реплика" placeholder="Напишите 1–3 предложения">' + эх(диалог.текст) + '</textarea>' +
+      '<div class="ряд"><button class="главная" data-д="спросить">Спросить ИИ</button></div>' +
+      '<p class="шпаргалка">Разбор идёт через ваш ключ из Настроек. Без интернета — офлайн-грамматика.</p>';
+
+    var разбор = диалог.ответ;
+    if (разбор) {
+      html += '<div class="ответ"><b>Ответ ИИ:</b> ' + эх(разбор.ответ) + '</div>';
+      if (разбор.исправления.length) {
+        html += '<p class="подпись" style="margin-top:8px"><b>Лучше сказать:</b></p>' +
+          разбор.исправления.map(function (и) {
+            return '<div class="ответ ошибка">' + эх(и.было) + ' → <b>' + эх(и.стало) + '</b><br>' + эх(и.почему) + '</div>';
+          }).join('');
+      }
+      if (разбор.лучшеСказать.length) {
+        html += '<div class="чипы">' + разбор.лучшеСказать.map(function (ф) { return '<span class="чип">' + эх(ф) + '</span>'; }).join('') + '</div>';
+      }
+      if (разбор.неЗакреплено.length) {
+        html += '<div class="ответ ошибка">Не закреплено: ' + эх(разбор.неЗакреплено.join('; ')) + '</div>';
+      }
+      if (разбор.вопрос) html += '<div class="ответ">Следующий вопрос: ' + эх(разбор.вопрос) + '</div>';
+    }
+    html += '<div class="ряд"><button class="успех" data-д="пройдено">Отметить и перейти к итогу</button></div></section>';
+    return html;
+  }
+
+  function бллокТеста() {
+    if (!тест) {
+      return '<section class="карточка"><h3>Тест: 10 вопросов</h3><p class="подпись">Каждое 7-е занятие — тест.</p>' +
+        '<div class="ряд"><button class="главная" data-д="тест-начать">Начать тест</button></div></section>';
+    }
+    if (тест.номер >= тест.вопросы.length) {
+      var процент = Math.round((тест.верно / тест.вопросы.length) * 100);
+      return '<section class="карточка"><h3>Результат: ' + тест.верно + ' из ' + тест.вопросы.length + ' — ' + процент + '%</h3>' +
+        '<div class="ряд"><button class="главная" data-д="тест-итог">Записать результат</button></div></section>';
+    }
+    var вопрос = тест.вопросы[тест.номер];
+    var html = '<section class="карточка"><h3>Вопрос ' + (тест.номер + 1) + ' из ' + тест.вопросы.length + '</h3>' +
+      '<div>' + эх(вопрос.упр.вопрос) + '</div><div class="ряд">';
+    (вопрос.упр.варианты || []).forEach(function (вариант, индекс) {
+      html += '<button data-д="тест-ответ" data-п="' + индекс + '">' + эх(вариант) + '</button>';
+    });
+    html += '</div>';
+    if (тест.выбран !== null) {
+      var верно = вопрос.упр.варианты[тест.выбран] === вопрос.упр.ответ;
+      html += '<div class="ответ ' + (верно ? 'успех' : 'ошибка') + '">' +
+        (верно ? 'Верно. ' : 'Правильный ответ: ' + эх(вопрос.упр.ответ) + '. ') + '</div>' +
+        '<div class="ряд"><button class="главная" data-д="тест-дальше">Дальше</button></div>';
+    }
+    return html + '</section>';
+  }
+
+  function шагИтог() {
+    var засчитан = Д.деньЗасчитан(занятие);
+    return '<section class="карточка"><h2>Итог</h2>' +
+      '<p class="подпись">' + эх(Д.итог(занятие)) + '</p>' +
+      '<div class="чипы"><span class="чип ' + (засчитан ? 'хорошо' : 'важно') + '">' + (засчитан ? 'день засчитан' : 'день не засчитан') + '</span>' +
+      '<span class="чип">минут: ' + занятие.минут + '</span></div>' +
+      '<div class="ряд"><button class="главная" data-д="закончить">Закончить занятие</button></div>' +
+      (засчитан ? '' : '<p class="шпаргалка">Чтобы день засчитался, нужны повторение и главное задание.</p>') +
+      '</section>';
+  }
+
+  function подряд() {
+    return состояние.счётчикЗанятий || 0;
+  }
+
+  /* ---------- слова ---------- */
+
+  function экранСлова() {
+    var отбор = состояние.слова.filter(function (с) {
+      if (!поиск) return true;
+      var игла = поиск.toLowerCase();
+      return String(с.en).toLowerCase().indexOf(игла) !== -1 || String(с.ru).toLowerCase().indexOf(игла) !== -1;
+    });
+    var статистика = П.статистика(состояние.слова, С.сегодня());
+    return блокСообщения() +
+      '<section class="карточка"><h2>Словарь</h2>' +
+      '<p class="подпись">Всего ' + статистика.всего + ' · к повторению ' + статистика.кПовторению + ' · трудных ' + статистика.трудных + '</p>' +
+      '<label class="метка">Поиск</label><input class="поле" id="поиск" value="' + эх(поиск) + '" placeholder="слово или перевод">' +
+      '</section>' +
+      (отбор.length ? отбор.map(function (с) {
+        return '<div class="слово-карточка"><div class="en">' + эх(с.en) + '</div>' +
+          '<div class="мфа">' + эх(с.мфа) + ' · ' + эх(с.русскимиБуквами) + '</div>' +
+          '<div>' + эх(с.ru) + '</div>' +
+          '<div class="пример">' + эх(с.пример) + '<br>' + эх(с.переводПримера) + '</div>' +
+          '<div class="чипы"><span class="чип">раунд ' + с.раунд + ' из 5</span>' +
+          '<span class="чип">' + (с.знаю ? 'знаю' : 'срок ' + с.срок) + '</span>' +
+          (с.трудное ? '<span class="чип важно">трудное</span>' : '') + '</div>' +
+          '<div class="чипы"><a class="чип" href="' + эх(С.ссылкаForvo(с.en)) + '" target="_blank" rel="noopener">Forvo</a></div>' +
+          '</div>';
+      }).join('') : '<section class="карточка"><p class="подпись">Пусто. Начните занятие — слова появятся.</p></section>');
+  }
+
+  /* ---------- грамматика ---------- */
+
+  function экранГрамматика() {
+    if (открытаяТема) {
+      var тема = (Контент.грамматика || []).filter(function (т) { return т.id === открытаяТема; })[0];
+      if (!тема) { открытаяТема = null; return экранГрамматика(); }
+      return '<section class="карточка"><h2>' + эх(тема.название) + '</h2>' +
+        '<p class="подпись">' + эх(тема.правило).replace(/\n/g, '<br>') + '</p>' +
+        '<div class="ряд"><button data-д="тема-закрыть">Назад к темам</button></div></section>' +
+        (тема.упражнения || []).map(function (упр, индекс) {
+          return '<section class="карточка"><h3>Упражнение ' + (индекс + 1) + '</h3><div>' + эх(упр.вопрос) + '</div>' +
+            '<p class="подпись">Ответ: ' + эх(упр.ответ) + ' — ' + эх(упр.разбор) + '</p></section>';
+        }).join('');
+    }
+    return '<section class="карточка"><h2>Грамматика</h2><p class="подпись">Темы под уровень ' + эх(состояние.настройки.уровень) + '.</p></section>' +
+      (Контент.грамматика || []).map(function (тема) {
+        return '<section class="карточка"><h3>' + эх(тема.название) + '</h3>' +
+          '<p class="подпись">' + (тема.упражнения || []).length + ' упражнений · ' + эх(тема.уровень) + '</p>' +
+          '<div class="ряд"><button data-д="тема" data-п="' + эх(тема.id) + '">Открыть</button></div></section>';
+      }).join('');
+  }
+
+  /* ---------- разговор ---------- */
+
+  function экранРазговор() {
+    var html = блокСообщения() + '<section class="карточка"><h2>Разговор</h2>' +
+      '<p class="подпись">Свой ИИ: ' + эх((ИИ.ПРОВАЙДЕРЫ[состояние.настройки.провайдер] || ИИ.ПРОВАЙДЕРЫ.свой).название) +
+      ' · модель ' + эх(состояние.настройки.модель || 'не задана') + '</p>' +
+      (состояние.настройки.ключ ? '<div class="чипы"><span class="чип хорошо">ключ сохранён</span></div>' : '<div class="чипы"><span class="чип важно">ключ не задан</span></div>') +
+      '</section>' +
+      '<section class="карточка"><h3>Сценарий</h3><div class="ряд">' +
+      (Контент.сценарии || []).map(function (сценарий) {
+        return '<button data-д="сценарий" data-п="' + эх(сценарий.id) + '">' + эх(сценарий.ситуация) + '</button>';
+      }).join('') + '</div></section>';
+
+    if (диалог.сценарий) {
+      html += '<section class="карточка"><h3>' + эх(диалог.сценарий.ситуация) + '</h3>' +
+        '<p class="подпись">ИИ: ' + эх(диалог.сценарий.рольИИ) + ' · цель: ' + эх(диалог.сценарий.цель) + '</p>' +
+        '<div class="ответ">' + эх(диалог.сценарий.перваяРеплика) + '</div>' +
+        диалог.история.map(function (реплика) {
+          return '<div class="ответ">' + (реплика.кто === 'вы' ? '<b>Вы:</b> ' : '<b>ИИ:</b> ') + эх(реплика.текст) + '</div>';
+        }).join('') +
+        '<label class="метка">Ваша реплика</label>' +
+        '<textarea id="реплика" placeholder="Напишите ответ по-английски">' + эх(диалог.текст) + '</textarea>' +
+        '<div class="ряд"><button class="главная" data-д="спросить-разговор">Отправить</button></div>';
+      if (диалог.ответ) {
+        html += '<div class="ответ"><b>ИИ:</b> ' + эх(диалог.ответ.ответ) + '</div>';
+        if (диалог.ответ.исправления.length) {
+          html += диалог.ответ.исправления.map(function (и) {
+            return '<div class="ответ ошибка">' + эх(и.было) + ' → <b>' + эх(и.стало) + '</b><br>' + эх(и.почему) + '</div>';
+          }).join('');
+        }
+      }
+      html += '</section>';
+    }
+    return html;
+  }
+
+  /* ---------- прогресс ---------- */
+
+  function экранПрогресс() {
+    var статистика = П.статистика(состояние.слова, С.сегодня());
+    var тесты = состояние.тесты || [];
+    var последний = тесты.length ? тесты[тесты.length - 1] : null;
+    var ошибки = (состояние.ошибки || []).slice(0, 10);
+    return блокСообщения() +
+      '<section class="карточка"><h2>Прогресс</h2>' +
+      '<div class="строка"><span>Занятий подряд</span><b>' + подряд() + '</b></div>' +
+      '<div class="строка"><span>Слов всего</span><b>' + статистика.всего + '</b></div>' +
+      '<div class="строка"><span>Знаю уверенно</span><b>' + статистика.знаю + '</b></div>' +
+      '<div class="строка"><span>Средний раунд</span><b>' + статистика.среднийРаунд + ' из 5</b></div>' +
+      '<div class="строка"><span>Запросов к ИИ сегодня</span><b>' + (состояние.настройки.запросовСегодня || 0) + '</b></div>' +
+      '</section>' +
+      '<section class="карточка"><h3>Тесты</h3>' +
+      (последний
+        ? '<div class="строка"><span>Последний ' + эх(последний.дата) + '</span><b>' + последний.верно + ' из ' + последний.всегоВопросов + '</b></div>' +
+          '<p class="подпись">Всего тестов: ' + тесты.length + '</p>'
+        : '<p class="подпись">Тестов ещё не было. Первый — на седьмом занятии.</p>') +
+      '</section>' +
+      '<section class="карточка"><h3>Частые ошибки</h3>' +
+      (ошибки.length
+        ? ошибки.map(function (ошибка) {
+            return '<div class="строка"><span>' + эх(ошибка.шаблон) + '</span><b>×' + (ошибка.раз || 1) + '</b></div>';
+          }).join('')
+        : '<p class="подпись">Пока пусто. Ошибки появятся после разбора ответов ИИ.</p>') +
+      '</section>';
+  }
+
+  /* ---------- настройки ---------- */
+
+  function экранНастройки() {
+    var н = состояние.настройки;
+    var провайдеры = Object.keys(ИИ.ПРОВАЙДЕРЫ).map(function (ключ) {
+      return '<option value="' + эх(ключ) + '"' + (н.провайдер === ключ ? ' selected' : '') + '>' + эх(ИИ.ПРОВАЙДЕРЫ[ключ].название) + '</option>';
+    }).join('');
+    return блокСообщения() +
+      '<section class="карточка"><h2>Настройки</h2>' +
+      '<label class="метка">Уровень</label><input class="поле" id="уровень" value="' + эх(н.уровень) + '">' +
+      '<label class="метка">Цель</label><input class="поле" id="цель" value="' + эх(н.цель) + '">' +
+      '<label class="метка">Минут в день</label><input class="поле" id="минут" type="number" min="5" max="60" value="' + эх(н.минутВДень) + '">' +
+      '<label class="метка">Темы через запятую</label><input class="поле" id="темы" value="' + эх((н.темы || []).join(', ')) + '">' +
+      '<div class="ряд"><button class="главная" data-д="сохранить-настройки">Сохранить</button></div>' +
+      '</section>' +
+      '<section class="карточка"><h3>Свой ИИ</h3>' +
+      '<p class="подпись">Ключ хранится только на этом устройстве и не попадает в копии и пакеты.</p>' +
+      '<label class="метка">Провайдер</label><select id="провайдер">' + провайдеры + '</select>' +
+      '<label class="метка">Модель</label><input class="поле" id="модель" value="' + эх(н.модель) + '" placeholder="deepseek-chat">' +
+      '<label class="метка">Адрес (если свой)</label><input class="поле" id="baseUrl" value="' + эх(н.baseUrl) + '" placeholder="https://api.deepseek.com/v1">' +
+      '<label class="метка">Ключ</label><input class="поле" id="ключ" type="password" value="' + эх(н.ключ) + '" placeholder="вставьте ключ">' +
+      '<div class="ряд"><button class="главная" data-д="сохранить-ии">Сохранить ИИ</button>' +
+      '<button data-д="проверить-ключ">Проверить ключ</button></div>' +
+      '</section>' +
+      '<section class="карточка"><h3>Данные</h3>' +
+      '<p class="подпись">Копия — файл JSON. Пакет — перенос между приложениями с контрольной суммой.</p>' +
+      '<div class="ряд"><button data-д="скачать-копию">Скачать копию</button><button data-д="скачать-пакет">Собрать пакет</button></div>' +
+      '<label class="метка">Загрузить пакет или копию</label><input class="поле" id="файл" type="file" accept="application/json">' +
+      '<div class="ряд"><button data-д="загрузить-файл">Загрузить файл</button></div>' +
+      '<div class="ряд"><button class="опасно" data-д="сброс">Сбросить прогресс</button></div>' +
+      '</section>';
+  }
+
+  /* ---------- отрисовка ---------- */
+
+  function обновить() {
+    if (!состояние) return;
+    try {
+      отрисовать();
+    } catch (ошибка) {
+      корень.innerHTML = экранСбоя();
+    }
+  }
+
+  function экранСбоя() {
+    return '<main><section class="карточка"><h2>Данные не читаются</h2>' +
+      '<p class="подпись">Приложение не смогло показать сохранение. Черновик записи оставлен на устройстве, ' +
+      'а копию прогресса можно загрузить в Настройках.</p>' +
+      '<div class="ряд"><button class="опасно" data-д="сброс">Сбросить и начать заново</button></div>' +
+      '</section></main>';
+  }
+
+  function отрисовать() {
+    var содержимое = '';
+    if (экран === 'сегодня') содержимое = экранСегодня();
+    else if (экран === 'слова') содержимое = экранСлова();
+    else if (экран === 'грамматика') содержимое = экранГрамматика();
+    else if (экран === 'разговор') содержимое = экранРазговор();
+    else if (экран === 'прогресс') содержимое = экранПрогресс();
+    else if (экран === 'настройки') содержимое = экранНастройки();
+    корень.innerHTML = шапка() + '<main>' + содержимое + '</main>' + навигация();
+    var полeПоиска = document.getElementById('поиск');
+    if (полeПоиска) {
+      полeПоиска.addEventListener('input', function (событие) {
+        поиск = событие.target.value;
+        var позиция = событие.target.selectionStart;
+        обновить();
+        var снова = document.getElementById('поиск');
+        if (снова) { снова.focus(); снова.setSelectionRange(позиция, позиция); }
+      });
+    }
+    var реплика = document.getElementById('реплика');
+    if (реплика) {
+      реплика.addEventListener('input', function (событие) { диалог.текст = событие.target.value; });
+    }
+    if (экран === 'настройки') {
+      var полеВыбора = document.getElementById('провайдер');
+      if (полеВыбора) {
+        полеВыбора.addEventListener('change', function (событие) {
+          var пресет = ИИ.ПРОВАЙДЕРЫ[событие.target.value];
+          состояние.настройки.провайдер = событие.target.value;
+          состояние.настройки.модель = пресет.модель;
+          состояние.настройки.baseUrl = пресет.baseUrl;
+        });
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function скачать(имя, данные) {
+    var текст = JSON.stringify(данные, null, 2);
+    var блоб = new Blob([текст], { type: 'application/json' });
+    var ссылка = document.createElement('a');
+    ссылка.href = URL.createObjectURL(блоб);
+    ссылка.download = имя;
+    document.body.appendChild(ссылка);
+    ссылка.click();
+    document.body.removeChild(ссылка);
+    setTimeout(function () { URL.revokeObjectURL(ссылка.href); }, 2000);
+  }
+
+  /* ---------- действия ---------- */
+
+  var действия = {
+    'экран': function (параметр) {
+      экран = параметр;
+      сообщение = { текст: '', вид: '' };
+      обновить();
+    },
+
+    'начать': function () {
+      var онлайн = navigator.onLine !== false;
+      занятие = Д.собрать({
+        состояние: состояние,
+        контент: Контент,
+        дата: С.сегодня(),
+        номерЗанятия: (состояние.счётчикЗанятий || 0) + 1,
+        онлайн: онлайн
+      });
+      /* Новые слова входят в словарь со сроком «завтра»: сегодня они только показываются. */
+      занятие.новые.forEach(function (слово) {
+        var вСловаре = Object.assign({}, слово, { срок: С.добавитьДни(С.сегодня(), 1) });
+        состояние.слова.push(вСловаре);
+      });
+      /* Если повторять нечего, шаг уже пройден — иначе день никогда не засчитается. */
+      if (!занятие.повторение.length) занятие.повторениеПройдено = true;
+      шаг = 'повторение';
+      карточка = 0;
+      открытПеревод = false;
+      тест = null;
+      граммОтвет = '';
+      диалог.ответ = null;
+      диалог.текст = '';
+      сказать('');
+      сохранить();
+      обновить();
+    },
+
+    'показать': function () {
+      открытПеревод = true;
+      обновить();
+    },
+
+    'ответ': function (параметр) {
+      var слова = занятие.повторение.map(найтиСлово).filter(Boolean);
+      var слово = слова[карточка];
+      if (!слово) return;
+      var верно = параметр === 'помню';
+      состояние = П.применитьОтвет(состояние, слово.id, верно, С.сегодня());
+      if (!верно) {
+        var шаблон = 'забытое слово: ' + слово.en;
+        var есть = (состояние.ошибки || []).filter(function (о) { return о.шаблон === шаблон; })[0];
+        if (есть) есть.раз = (есть.раз || 1) + 1;
+        else состояние.ошибки.push({ шаблон: шаблон, пример: слово.en, правило: 'вернулось в повторение', первоРаз: С.сегодня(), раз: 1, исправлено: false });
+      }
+      карточка += 1;
+      открытПеревод = false;
+      if (карточка >= слова.length) занятие.повторениеПройдено = true;
+      сказать(верно ? 'Верно.' : 'Забыли — слово вернётся завтра.', верно ? 'успех' : '');
+      сохранить();
+      обновить();
+    },
+
+    'шаг': function (параметр) {
+      шаг = параметр;
+      сказать('');
+      обновить();
+    },
+
+    'грамм': function (параметр) {
+      var тема = занятие.главное.задание;
+      var упражнение = (тема.упражнения || [])[занятие.главное.номер || 0];
+      if (!упражнение) return;
+      граммОтвет = (упражнение.варианты || [])[Number(параметр)] || '';
+      обновить();
+    },
+
+    'грамм-дальше': function () {
+      занятие.главное.номер = (занятие.главное.номер || 0) + 1;
+      граммОтвет = '';
+      обновить();
+    },
+
+    'пройдено': function () {
+      занятие.главное.пройдено = true;
+      шаг = 'итог';
+      сказать('Главное задание отмечено.', 'успех');
+      обновить();
+    },
+
+    'тест-начать': function () {
+      var все = всеУпражнения();
+      var отобрано = все.slice(0, 10);
+      if (все.length > 10) {
+        отобрано = [];
+        var сдвиг = parseInt(С.хеш(С.сегодня()), 16) % все.length;
+        for (var i = 0; i < 10; i++) отобрано.push(все[(сдвиг + i) % все.length]);
+      }
+      тест = { вопросы: отобрано, номер: 0, верно: 0, выбран: null, ответы: [] };
+      обновить();
+    },
+
+    'тест-ответ': function (параметр) {
+      if (!тест || тест.выбран !== null) return;
+      тест.выбран = Number(параметр);
+      обновить();
+    },
+
+    'тест-дальше': function () {
+      var вопрос = тест.вопросы[тест.номер];
+      var верно = вопрос.упр.варианты[тест.выбран] === вопрос.упр.ответ;
+      if (верно) тест.верно += 1;
+      тест.ответы.push({ вопрос: вопрос.упр.вопрос, верно: верно });
+      тест.номер += 1;
+      тест.выбран = null;
+      обновить();
+    },
+
+    'тест-итог': function () {
+      var запись = {
+        дата: С.сегодня(),
+        вид: 'тест',
+        верно: тест.верно,
+        всегоВопросов: тест.вопросы.length,
+        ответы: тест.ответы
+      };
+      запись.ид = 'т-' + С.хеш(С.канонический(запись));
+      состояние.тесты.push(запись);
+      занятие.главное.пройдено = true;
+      шаг = 'итог';
+      сказать('Тест записан.', 'успех');
+      сохранить();
+      обновить();
+    },
+
+    'спросить': function () { спроситьИИ(занятие.главное.вид); },
+    'спросить-разговор': function () { спроситьИИ('диалог'); },
+
+    'закончить': function () {
+      занятие.закончено = true;
+      занятие.повторениеПройдено = Boolean(занятие.повторениеПройдено);
+      состояние.занятия.push(занятие);
+      if (Д.деньЗасчитан(занятие)) состояние.счётчикЗанятий = (состояние.счётчикЗанятий || 0) + 1;
+      занятие = null;
+      шаг = 'повторение';
+      сказать('Занятие закрыто. Завтра будет новое.', 'успех');
+      сохранить().then(обновить);
+    },
+
+    'тема': function (параметр) { открытаяТема = параметр; обновить(); },
+    'тема-закрыть': function () { открытаяТема = null; обновить(); },
+
+    'сценарий': function (параметр) {
+      диалог.сценарий = (Контент.сценарии || []).filter(function (с) { return с.id === параметр; })[0] || null;
+      диалог.история = [];
+      диалог.ответ = null;
+      диалог.текст = '';
+      обновить();
+    },
+
+    'сохранить-настройки': function () {
+      состояние.настройки.уровень = значение('уровень') || 'A2';
+      состояние.настройки.цель = значение('цель');
+      состояние.настройки.минутВДень = Math.max(5, Math.min(60, Number(значение('минут')) || 20));
+      состояние.настройки.темы = значение('темы').split(',').map(function (т) { return т.trim(); }).filter(Boolean);
+      сказать('Настройки сохранены.', 'успех');
+      сохранить().then(обновить);
+    },
+
+    'сохранить-ии': function () {
+      состояние.настройки.провайдер = значение('провайдер') || 'deepseek';
+      состояние.настройки.модель = значение('модель');
+      состояние.настройки.baseUrl = значение('baseUrl');
+      состояние.настройки.ключ = значение('ключ');
+      сказать('Ключ и модель сохранены на этом устройстве.', 'успех');
+      сохранить().then(обновить);
+    },
+
+    'проверить-ключ': function () {
+      сказать('Проверяю ключ…');
+      обновить();
+      ИИ.проверитьКлюч(состояние.настройки).then(function (ответ) {
+        if (ответ.ок) сказать('Ключ работает: ' + ответ.данные.ответ, 'успех');
+        else сказать(ответ.ошибка, 'ошибка');
+        состояние.настройки = ИИ.учестьЗапрос(состояние.настройки, С.сегодня());
+        сохранить().then(обновить);
+      });
+    },
+
+    'скачать-копию': function () {
+      скачать('копия-тренажёра-' + С.сегодня() + '.json', Пер.создатьКопию(состояние));
+      сказать('Копия скачана.', 'успех');
+      обновить();
+    },
+
+    'скачать-пакет': function () {
+      var пакет = Пер.создатьПакет({ состояние: состояние, откуда: 'тренажёр' });
+      скачать('пакет-' + С.сегодня() + '.json', пакет);
+      сказать('Пакет собран: ' + Пер.кодПакета(пакет), 'успех');
+      обновить();
+    },
+
+    'загрузить-файл': function () {
+      var поле = document.getElementById('файл');
+      if (!поле || !поле.files || !поле.files[0]) {
+        сказать('Выберите файл.', 'ошибка');
+        обновить();
+        return;
+      }
+      var читатель = new FileReader();
+      читатель.onload = function () {
+        var разобрано;
+        try {
+          разобрано = JSON.parse(читатель.result);
+        } catch (ошибка) {
+          сказать('Это не JSON.', 'ошибка');
+          обновить();
+          return;
+        }
+        if (разобрано.вид === 'копия-тренажёра') {
+          var копия = Пер.загрузитьКопию(разобрано);
+          if (копия.ок) {
+            состояние = копия.состояние;
+            сказать('Копия загружена.', 'успех');
+            сохранить().then(обновить);
+          } else {
+            сказать(копия.причина, 'ошибка');
+            обновить();
+          }
+          return;
+        }
+        var слияние = Пер.слить(состояние, разобрано);
+        if (слияние.ок) {
+          состояние = слияние.состояние;
+          сказать('Пакет загружен и слит.', 'успех');
+          сохранить().then(обновить);
+        } else {
+          сказать(слияние.причина, 'ошибка');
+          обновить();
+        }
+      };
+      читатель.readAsText(поле.files[0], 'utf-8');
+    },
+
+    'сброс': function () {
+      var ответ = prompt('Сбросить весь прогресс? Напишите слово «сброс» для подтверждения.');
+      if (ответ !== 'сброс') {
+        сказать('Сброс отменён.');
+        обновить();
+        return;
+      }
+      состояние = С.мигрировать(С.пустоеСостояние());
+      занятие = null;
+      window.Хранилище.стереть().then(function () {
+        сказать('Прогресс сброшен.', 'успех');
+        сохранить().then(обновить);
+      });
+    }
+  };
+
+  function значение(ид) {
+    var поле = document.getElementById(ид);
+    return поле ? поле.value : '';
+  }
+
+  function спроситьИИ(вид) {
+    if (!состояние.настройки.ключ) {
+      сказать('Ключ ИИ не задан. Откройте Настройки.', 'ошибка');
+      обновить();
+      return;
+    }
+    if (navigator.onLine === false) {
+      сказать('Нет интернета — разговор переносится. Офлайн-грамматика доступна.', 'ошибка');
+      обновить();
+      return;
+    }
+    var текст = диалог.текст || (занятие && занятие.главное.задание && занятие.главное.задание.вопрос) || '';
+    if (!текст.trim()) {
+      сказать('Напишите ответ по-английски.', 'ошибка');
+      обновить();
+      return;
+    }
+    сказать('ИИ думает…');
+    обновить();
+    ИИ.спросить({
+      вид: вид,
+      текст: текст,
+      уровень: состояние.настройки.уровень,
+      настройки: состояние.настройки
+    }).then(function (ответ) {
+      состояние.настройки = ИИ.учестьЗапрос(состояние.настройки, С.сегодня());
+      if (ответ.ок) {
+        диалог.ответ = ответ.данные;
+        if (диалог.сценарий) {
+          диалог.история.push({ кто: 'вы', текст: текст });
+          if (ответ.данные.ответ) диалог.история.push({ кто: 'ии', текст: ответ.данные.ответ });
+          диалог.текст = '';
+        }
+        сказать('Разбор готов.', 'успех');
+      } else {
+        сказать(ответ.ошибка, 'ошибка');
+      }
+      сохранить().then(обновить);
+    });
+  }
+
+  document.addEventListener('click', function (событие) {
+    var цель = событие.target.closest('[data-д]');
+    if (!цель) return;
+    var действие = цель.getAttribute('data-д');
+    var параметр = цель.getAttribute('data-п');
+    if (действия[действие]) {
+      событие.preventDefault();
+      действия[действие](параметр);
+    }
+  });
+
+  /* ---------- запуск ---------- */
+
+  function запустить() {
+    window.Хранилище.прочитать().then(function (сохранённое) {
+      var сбой = null;
+      try {
+        состояние = С.мигрировать(сохранённое || С.пустоеСостояние());
+      } catch (ошибка) {
+        сбой = ошибка;
+        состояние = С.мигрировать(С.пустоеСостояние());
+      }
+      if (сбой) {
+        сохранитьПовреждённуюЗапись(сохранённое);
+        сказать('Старая запись не читалась — начали с чистого листа, черновик оставлен на устройстве. ' +
+          'Копию прогресса можно загрузить в Настройках.', 'ошибка');
+        экран = 'настройки';
+      } else if (былМусор(сохранённое)) {
+        сохранитьПовреждённуюЗапись(сохранённое);
+        сказать('Сохранение пришлось починить: битые записи отброшены, остальное на месте. ' +
+          'Черновик записи оставлен на устройстве.', 'ошибка');
+        сохранить();
+      }
+      обновить();
+      window.Хранилище.попроситьПостоянство();
+    }).catch(function () {
+      состояние = С.мигрировать(С.пустоеСостояние());
+      сказать('Не удалось прочитать сохранение — начали с чистого листа.', 'ошибка');
+      обновить();
+    });
+  }
+
+  /* Признак «в сохранении был мусор»: такие данные чиним на месте и оставляем черновик. */
+  function былМусор(сохранённое) {
+    if (!сохранённое) return false;
+    if (typeof сохранённое !== 'object' || Array.isArray(сохранённое)) return true;
+    var списки = ['слова', 'занятия', 'тесты', 'ошибки', 'оценкиИИ'];
+    var кривойСписок = списки.some(function (поле) {
+      return сохранённое[поле] !== undefined && !Array.isArray(сохранённое[поле]);
+    });
+    if (кривойСписок) return true;
+    var настройки = сохранённое.настройки;
+    if (настройки !== undefined && (typeof настройки !== 'object' || настройки === null || Array.isArray(настройки))) return true;
+    return Array.isArray(сохранённое.слова) && сохранённое.слова.some(function (слово) {
+      return !слово || typeof слово !== 'object' || typeof слово.en !== 'string' || слово.en.trim() === '';
+    });
+  }
+
+  /* Повреждённую запись не выбрасываем, а откладываем: её можно посмотреть и починить руками. */
+  function сохранитьПовреждённуюЗапись(данные) {
+    if (!данные) return;
+    try {
+      localStorage.setItem('учёба-английский-повреждено', JSON.stringify(данные).slice(0, 500000));
+    } catch (ошибка) { /* места нет — уже ничего не поделать */ }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', запустить);
+  } else {
+    запустить();
+  }
+})();
+
+</script>
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }</script>
+</body>
+</html>
