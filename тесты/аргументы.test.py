@@ -8,6 +8,12 @@ import os
 import sys
 
 КОРЕНЬ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, КОРЕНЬ)
+
+import консоль
+
+консоль.настроить()
+
 путь = os.path.join(КОРЕНЬ, "check.py")
 описание = importlib.util.spec_from_file_location("проверка_проекта", путь)
 проверка = importlib.util.module_from_spec(описание)

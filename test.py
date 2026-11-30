@@ -11,6 +11,12 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import консоль
+
+консоль.настроить()
+
 КОРЕНЬ = os.path.dirname(os.path.abspath(__file__))
 
 

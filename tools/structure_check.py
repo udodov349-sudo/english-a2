@@ -12,6 +12,12 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import консоль
+
+консоль.настроить()
+
 КОРЕНЬ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ПРОПУСК = {".git", "node_modules", "__pycache__", "graphify-out", "материалы", "сборка"}
@@ -66,6 +72,7 @@ import sys
     "docs/установка.md",
     "docs/публикация.md",
     "README.md",
+    "консоль.py",
     "build.py",
     "check.py",
     "test.py",

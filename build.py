@@ -11,7 +11,14 @@ import json
 import os
 import re
 import hashlib
+import sys
 from urllib.parse import quote
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import консоль
+
+консоль.настроить()
 
 КОРЕНЬ = os.path.dirname(os.path.abspath(__file__))
 

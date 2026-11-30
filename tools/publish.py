@@ -21,6 +21,12 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import консоль
+
+консоль.настроить()
+
 КОРЕНЬ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 СБОРКА = os.path.join(КОРЕНЬ, "сборка")
 ТРЕНАЖЁР = os.path.join(СБОРКА, "Тренажёр")

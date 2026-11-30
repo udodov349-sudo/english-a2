@@ -13,6 +13,12 @@ import subprocess
 import sys
 
 КОРЕНЬ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, КОРЕНЬ)
+
+import консоль
+
+консоль.настроить()
+
 ХУК_КОМАНД = os.path.join(КОРЕНЬ, ".openhands", "hooks", "validate-bash.ps1")
 ХУК_ЗАПИСИ = os.path.join(КОРЕНЬ, ".openhands", "hooks", "validate-write.ps1")
 
