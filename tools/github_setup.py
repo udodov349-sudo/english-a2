@@ -32,9 +32,12 @@ def сказать(текст=""):
 
 
 def git(команды, папка=КОРЕНЬ, среда=None):
+    окружение = dict(os.environ)
+    if среда:
+        окружение.update(среда)
     готово = subprocess.run(
         команды, cwd=папка, capture_output=True, text=True,
-        encoding="utf-8", errors="replace", env=среда or os.environ,
+        encoding="utf-8", errors="replace", env=окружение,
     )
     return готово.returncode, (готово.stdout or "") + (готово.stderr or "")
 
@@ -140,13 +143,12 @@ def сборка(владелец, репозиторий, askpass):
     сказать("4/5 сборка и ветка gh-pages")
     publish.собрать()
     папка = publish.подготовить_папку(владелец, репозиторий)
-    было = dict(os.environ)
     os.environ.update(askpass)
     try:
         publish.выложить(папка, владелец, репозиторий, сухо=False)
     finally:
-        os.environ.clear()
-        os.environ.update(было)
+        for ключ in askpass:
+            os.environ.pop(ключ, None)
         shutil.rmtree(папка, ignore_errors=True)
 
 

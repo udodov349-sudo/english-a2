@@ -133,7 +133,7 @@ def проверить_settings():
         if находка and not есть(находка.group(1)):
             ошибки.append(f"settings.json: разрешение на {находка.group(1)}, файла нет")
     запреты = данные.get("permissions", {}).get("deny", [])
-    for нужный in ("Write(материалы/**)", "Bash(git push*main*)"):
+    for нужный in ("Write(материалы/**)", "Bash(git push --force*)", "Bash(git push --delete*)"):
         if нужный not in запреты:
             ошибки.append(f"settings.json: в deny нет {нужный}")
 
