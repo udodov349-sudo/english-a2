@@ -63,11 +63,14 @@ import sys
     "docs/план-работы.md",
     "docs/факты-среды.md",
     "docs/установка.md",
+    "docs/публикация.md",
+    "README.md",
     "build.py",
     "check.py",
     "test.py",
     "tools/serve.py",
     "tools/smoke.py",
+    "tools/publish.py",
     "tools/structure_check.py",
 ]
 
@@ -129,7 +132,7 @@ def проверить_settings():
         if находка and not есть(находка.group(1)):
             ошибки.append(f"settings.json: разрешение на {находка.group(1)}, файла нет")
     запреты = данные.get("permissions", {}).get("deny", [])
-    for нужный in ("Write(материалы/**)", "Bash(git push*)"):
+    for нужный in ("Write(материалы/**)", "Bash(git push*main*)"):
         if нужный not in запреты:
             ошибки.append(f"settings.json: в deny нет {нужный}")
 

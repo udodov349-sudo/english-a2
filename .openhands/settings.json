@@ -16,12 +16,14 @@
       "Bash(python tools/structure_check.py*)",
       "Bash(python tools/smoke.py*)",
       "Bash(python tools/serve.py*)",
-      "Bash(node тесты/*.test.js)"
+      "Bash(node тесты/*.test.js)",
+      "Bash(python tools/publish.py*)"
     ],
     "deny": [
       "Write(.env)",
       "Write(материалы/**)",
-      "Bash(git push*)"
+      "Bash(git push*main*)",
+      "Bash(git push*master*)"
     ]
   },
   "model": {

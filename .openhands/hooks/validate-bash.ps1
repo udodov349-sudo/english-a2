@@ -42,7 +42,7 @@ function Deny([string]$reason) {
 }
 
 $rules = @(
-    @{ pattern = 'git\s+push';                reason = 'Пуш в удалённый репозиторий — только по прямому «да» владельца' },
+    @{ pattern = 'git\s+push.*\b(master|main)\b'; reason = 'Пуш прямо в основную ветку — только по «да» владельца; сборку публикуют через tools/publish.py' },
     @{ pattern = 'git\s+reset\s+--hard';      reason = 'Сброс с потерей работы — только по «да» владельца' },
     @{ pattern = 'Remove-Item.*-Recurse';     reason = 'Массовое удаление — только через карантин' },
     @{ pattern = '\brm\s+-rf\b';              reason = 'Массовое удаление — только через карантин' },
