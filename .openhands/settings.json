@@ -17,7 +17,8 @@
       "Bash(python tools/smoke.py*)",
       "Bash(python tools/serve.py*)",
       "Bash(node тесты/*.test.js)",
-      "Bash(python tools/publish.py*)"
+      "Bash(python tools/publish.py*)",
+      "Bash(python tools/github_setup.py*)"
     ],
     "deny": [
       "Write(.env)",

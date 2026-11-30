@@ -21,6 +21,7 @@ python test.py         # все наборы тестов
 python build.py        # пересобрать Репетитор.html и Тренажёр/
 python tools/smoke.py  # страница, sw.js, manifest, иконка — через настоящий HTTP
 python tools/publish.py  # выложить сборку на GitHub Pages (ветка gh-pages)
+python tools/github_setup.py  # всё сразу: remote → исходники → gh-pages → Pages → проверка
 ```
 
 Сайт: https://udodov349-sudo.github.io/english-a2/ · Репетитор: `.../tutor.html` ·

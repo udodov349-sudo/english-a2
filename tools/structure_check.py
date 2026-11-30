@@ -71,6 +71,7 @@ import sys
     "tools/serve.py",
     "tools/smoke.py",
     "tools/publish.py",
+    "tools/github_setup.py",
     "tools/structure_check.py",
 ]
 
