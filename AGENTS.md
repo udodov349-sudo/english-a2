@@ -27,6 +27,12 @@ python tools/github_setup.py  # всё сразу: remote → исходники
 Сайт: https://udodov349-sudo.github.io/english-a2/ · Репетитор: `.../tutor.html` ·
 как это устроено и как откатить — `docs/публикация.md`.
 
+Те же гейты стоят на GitHub: `.github/workflows/verify.yml` запускает
+`tools/verify.py` на каждый пуш в `main` и на pull request, плюс проверяет,
+что `сборка/` в репозитории свежая (`git diff --exit-code -- сборка`).
+Красный крестик = то же, что «проект НЕ готов» локально: пушить дальше нет смысла,
+пока не позеленеет.
+
 Правила запуска на этой машине (Windows, PowerShell 5.1):
 
 - Кириллица в аргументах PowerShell ломается: `node тесты/день.test.js` из консоли может не найти файл.

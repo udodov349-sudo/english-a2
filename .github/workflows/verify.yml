@@ -1,0 +1,27 @@
+name: проверка
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ready:
+    name: гейты проекта
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Проверки, сборка, тесты, HTTP
+        run: python tools/verify.py
+
+      - name: Сборка в репозитории свежая
+        run: git diff --exit-code -- сборка
