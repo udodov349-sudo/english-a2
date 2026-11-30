@@ -1,0 +1,37 @@
+{
+  "версия": 1,
+  "темы": [
+    {
+      "id": "present-simple",
+      "название": "Present Simple: что делаю обычно",
+      "уровень": "A2",
+      "правило": "Present Simple — про привычки, расписание и постоянные факты.\nУтверждение: I work. He works (к he, she, it добавляется -s).\nОтрицание: I do not work. She does not work.\nВопрос: Do you work? Does she work?\nМаркеры: every day, usually, often, never, on Mondays.",
+      "упражнения": [
+        { "вопрос": "She ___ at a bank.", "варианты": ["works", "work", "working"], "ответ": "works", "разбор": "She — третье лицо единственного числа, поэтому к глаголу добавляется -s." },
+        { "вопрос": "They ___ coffee in the morning.", "варианты": ["drinks", "drink", "drinking"], "ответ": "drink", "разбор": "They — множественное число: глагол без -s." },
+        { "вопрос": "Выберите вопрос к предложению «He lives in Rome».", "варианты": ["Does he live in Rome?", "Do he lives in Rome?", "Is he live in Rome?"], "ответ": "Does he live in Rome?", "разбор": "В вопросе с he используется does, а смысловой глагол теряет -s." },
+        { "вопрос": "I ___ not like cold weather.", "варианты": ["do", "does", "am"], "ответ": "do", "разбор": "С I отрицание строится через do not." },
+        { "вопрос": "Вставьте глагол: My brother ___ to work by bus.", "варианты": ["go", "goes", "going"], "ответ": "goes", "разбор": "My brother = he, значит goes." },
+        { "вопрос": "Какое слово-маркер подходит к Present Simple?", "варианты": ["yesterday", "every day", "right now"], "ответ": "every day", "разбор": "every day — регулярность; yesterday — прошлое, right now — момент речи." },
+        { "вопрос": "She ___ not speak French.", "варианты": ["do", "does", "is"], "ответ": "does", "разбор": "Для she отрицание через does not." },
+        { "вопрос": "Порядок слов: вопрос к «You play tennis».", "варианты": ["Do you play tennis?", "You do play tennis?", "Play you tennis?"], "ответ": "Do you play tennis?", "разбор": "Вопрос начинается со вспомогательного do, затем подлежащее и глагол." }
+      ]
+    },
+    {
+      "id": "past-simple-regular",
+      "название": "Past Simple: правильные глаголы",
+      "уровень": "A2",
+      "правило": "Past Simple — законченное действие в прошлом.\nПравильные глаголы получают -ed: work → worked, play → played.\nОтрицание и вопрос строятся через did, а глагол возвращается в начальную форму: I did not work. Did you work?\nМаркеры: yesterday, last week, two days ago, in 2020.",
+      "упражнения": [
+        { "вопрос": "I ___ TV yesterday evening.", "варианты": ["watch", "watched", "watching"], "ответ": "watched", "разбор": "yesterday evening — законченное прошлое, правильный глагол получает -ed." },
+        { "вопрос": "We ___ not stay at home last night.", "варианты": ["did", "do", "was"], "ответ": "did", "разбор": "Отрицание в Past Simple строится через did not плюс начальная форма." },
+        { "вопрос": "Выберите верный вопрос в прошлом.", "варианты": ["Did you call him?", "Did you called him?", "Do you called him?"], "ответ": "Did you call him?", "разбор": "После did глагол стоит в начальной форме, без -ed." },
+        { "вопрос": "She ___ her keys yesterday.", "варианты": ["lose", "lost", "losed"], "ответ": "lost", "разбор": "lose — неправильный глагол, форма прошедшего времени lost." },
+        { "вопрос": "They ___ to the cinema last Friday.", "варианты": ["goed", "went", "go"], "ответ": "went", "разбор": "go — неправильный глагол, прошедшее время went." },
+        { "вопрос": "Какое слово-маркер подходит к Past Simple?", "варианты": ["now", "usually", "two days ago"], "ответ": "two days ago", "разбор": "two days ago указывает на законченный момент в прошлом." },
+        { "вопрос": "He ___ the door and left.", "варианты": ["close", "closed", "closing"], "ответ": "closed", "разбор": "Правильный глагол close получает -d: closed." },
+        { "вопрос": "Мы хотим сказать «Я не работал вчера».", "варианты": ["I did not work yesterday.", "I do not worked yesterday.", "I not worked yesterday."], "ответ": "I did not work yesterday.", "разбор": "did not + начальная форма, время уже выражено словом did." }
+      ]
+    }
+  ]
+}

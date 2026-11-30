@@ -1,0 +1,31 @@
+{
+  "pre_tool_use": [
+    {
+      "matcher": "terminal",
+      "hooks": [
+        {
+          "type": "command",
+          "name": "сторож-команд",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .openhands\\hooks\\validate-bash.ps1",
+          "timeout": 30
+        }
+      ]
+    },
+    {
+      "matcher": "file_editor",
+      "hooks": [
+        {
+          "type": "command",
+          "name": "сторож-записи",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .openhands\\hooks\\validate-write.ps1",
+          "timeout": 30
+        }
+      ]
+    }
+  ],
+  "post_tool_use": [],
+  "user_prompt_submit": [],
+  "session_start": [],
+  "session_end": [],
+  "stop": []
+}

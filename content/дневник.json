@@ -1,0 +1,15 @@
+{
+  "версия": 1,
+  "вопросы": [
+    { "вопрос": "What did you do this morning?", "перевод": "Что вы делали сегодня утром?", "подсказка": "2–3 предложения в Past Simple" },
+    { "вопрос": "What do you usually eat for breakfast?", "перевод": "Что вы обычно едите на завтрак?", "подсказка": "Present Simple, маркер usually" },
+    { "вопрос": "Describe the way you go to work or to the shops.", "перевод": "Опишите, как вы добираетесь до работы или до магазина.", "подсказка": "by bus, on foot, take the metro" },
+    { "вопрос": "What did you buy last week?", "перевод": "Что вы купили на прошлой неделе?", "подсказка": "Past Simple, слова bought, found" },
+    { "вопрос": "Which season do you like most and why?", "перевод": "Какое время года вы любите больше всего и почему?", "подсказка": "because, I like … most" },
+    { "вопрос": "Tell me about your last trip.", "перевод": "Расскажите о своей последней поездке.", "подсказка": "куда, как долго, что понравилось" },
+    { "вопрос": "How do you plan your week?", "перевод": "Как вы планируете свою неделю?", "подсказка": "on Monday, every week, I try to" },
+    { "вопрос": "What food do you never order in a cafe?", "перевод": "Какое блюдо вы никогда не заказываете в кафе?", "подсказка": "never, too spicy, I prefer" },
+    { "вопрос": "What will you do this weekend?", "перевод": "Что вы будете делать на этих выходных?", "подсказка": "going to, this weekend" },
+    { "вопрос": "Describe a place in your city that you like.", "перевод": "Опишите место в вашем городе, которое вам нравится.", "подсказка": "there is, it is near, I often go" }
+  ]
+}

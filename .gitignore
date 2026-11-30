@@ -1,0 +1,18 @@
+# локальное
+AGENTS.local.md
+.openhands/settings.local.json
+.claude/
+
+# служебное
+graphify-out/
+__pycache__/
+*.pyc
+node_modules/
+
+# секреты и личное
+.env
+*.key
+ключ*.txt
+
+# крупное
+*.zip

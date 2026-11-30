@@ -1,0 +1,29 @@
+{
+  "версия": 1,
+  "тексты": [
+    {
+      "id": "первая-поездка",
+      "название": "My first trip alone",
+      "уровень": "A2",
+      "слов": 0,
+      "текст": "My first trip alone was to a small town by the sea. I was nineteen and I had very little money. I booked a room in a guest house near the station and took a night train. The journey lasted eight hours, but I could not sleep because the seat was hard. In the morning I walked to the beach with my heavy luggage and found that the guest house was closed until noon. I left my bag at a small cafe and ordered breakfast. The waiter spoke slowly and I understood almost everything. He also told me where to find the key. That day I learned three simple things: take less luggage, check the arrival time, and always ask for the price first. Now I plan every trip in the same calm way.",
+      "вопросы": [
+        "How old was the writer on the first trip?",
+        "Where did the writer leave the bag?",
+        "What three things did the writer learn?"
+      ]
+    },
+    {
+      "id": "английский-для-работы",
+      "название": "English for my work",
+      "уровень": "A2",
+      "слов": 0,
+      "текст": "I started learning English because of my work. Two years ago my company began to write letters to clients in other countries. At first I used a translator for every message, and the letters looked strange and cold. My manager said: write shorter and simpler, but write yourself. So I began to study twenty minutes every morning before work. I learned five new words a day and repeated them on the bus. I also listened to short news programmes and wrote down one sentence about each. After six months I wrote my first letter without a translator. It was not perfect, but the client understood everything and answered the same day. Now English is part of my normal working day, not a special project.",
+      "вопросы": [
+        "Why did the writer start learning English?",
+        "How many new words did the writer learn a day?",
+        "How long did it take to write the first letter without a translator?"
+      ]
+    }
+  ]
+}

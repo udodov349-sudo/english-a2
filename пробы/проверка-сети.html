@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проверка доступа к Gemini API</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      padding: 16px;
+      width: 390px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    h1 { font-size: 20px; margin-bottom: 16px; text-align: center; }
+    .section { margin-bottom: 20px; }
+    .label { font-size: 13px; color: #a0a0a0; margin-bottom: 4px; display: block; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    input:disabled { opacity: 0.5; cursor: not-allowed; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: background-color 0.2s;
+    }
+    button.primary { background-color: #1a73e8; color: #fff; }
+    button.primary:hover { background-color: #155db5; }
+    button.primary:disabled { background-color: #5a8bc4; cursor: not-allowed; }
+    button.secondary { background-color: #424242; color: #e0e0e0; }
+    button.secondary:hover { background-color: #505050; }
+    .result {
+      background-color: #1e1e1e;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 14px;
+    }
+    .result h2 { font-size: 16px; margin-bottom: 10px; color: #fff; }
+    .status-code { font-size: 18px; font-weight: bold; color: #4caf50; margin-bottom: 8px; }
+    .response-preview { white-space: pre-wrap; word-break: break-word; color: #d0d0d0; max-height: 200px; overflow-y: auto; }
+    .cors-error { color: #ff7043; font-weight: 500; }
+    .env-block {
+      background-color: #1e1e1e;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 13px;
+      color: #b0b0b0;
+    }
+    .env-block h2 { font-size: 15px; margin-bottom: 10px; color: #fff; }
+    .env-item { margin-bottom: 6px; }
+    .env-label { color: #888; }
+    .env-value { word-break: break-all; color: #d0d0d0; }
+    .timestamp { font-family: monospace; color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Проверка доступа к Gemini API</h1>
+
+  <div class="section">
+    <label class="label" for="apiKey">Ключ Gemini</label>
+    <input type="password" id="apiKey" placeholder="Введите ключ API" autocomplete="off">
+    <label class="label" for="modelName">Имя модели</label>
+    <input type="text" id="modelName" value="gemini-3.8-flash" placeholder="Имя модели">
+  </div>
+
+  <div class="section">
+    <button class="primary" id="checkWithKeyBtn" disabled>Проверить с ключом</button>
+    <button class="secondary" id="checkWithoutKeyBtn">Проверить без ключа</button>
+  </div>
+
+  <div class="section">
+    <div class="result">
+      <h2>Результат</h2>
+      <div id="statusCode" class="status-code">-</div>
+      <div id="responsePreview" class="response-preview">- Нажмите кнопку для проверки -</div>
+      <div id="corsError" class="cors-error" style="display: none;"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="env-block">
+      <h2>Окружение</h2>
+      <div class="env-item"><span class="env-label">Время:</span> <span class="env-value" id="time">-</span></div>
+      <div class="env-item"><span class="env-label">userAgent:</span> <span class="env-value" id="userAgent">-</span></div>
+      <div class="env-item"><span class="env-label">standalone:</span> <span class="env-value" id="standalone">-</span></div>
+      <div class="env-item"><span class="env-label">display-mode: standalone:</span> <span class="env-value" id="displayMode">-</span></div>
+      <div class="env-item"><span class="env-label">storage.estimate():</span> <span class="env-value" id="storageEstimate">-</span></div>
+    </div>
+  </div>
+
+  <script>
+    const apiKeyInput = document.getElementById('apiKey');
+    const modelNameInput = document.getElementById('modelName');
+    const checkWithKeyBtn = document.getElementById('checkWithKeyBtn');
+    const checkWithoutKeyBtn = document.getElementById('checkWithoutKeyBtn');
+    const statusCodeEl = document.getElementById('statusCode');
+    const responsePreviewEl = document.getElementById('responsePreview');
+    const corsErrorEl = document.getElementById('corsError');
+
+    // Инициализация окружения
+    function initEnvironment() {
+      document.getElementById('time').textContent = new Date().toISOString();
+      document.getElementById('userAgent').textContent = navigator.userAgent;
+      document.getElementById('standalone').textContent = navigator.standalone ? 'true' : 'false';
+      document.getElementById('displayMode').textContent = window.matchMedia('(display-mode: standalone)').matches ? 'true' : 'false';
+
+      if (navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(estimate => {
+          document.getElementById('storageEstimate').textContent = `usage: ${Math.round(estimate.usage / 1024 / 1024)} MB, quota: ${Math.round(estimate.quota / 1024 / 1024)} MB`;
+        }).catch(() => {
+          document.getElementById('storageEstimate').textContent = 'недоступно';
+        });
+      } else {
+        document.getElementById('storageEstimate').textContent = 'недоступно';
+      }
+    }
+
+    // Обработка запроса
+    async function checkAPI(useInvalidKey = false) {
+      const apiKey = useInvalidKey ? 'INVALID_KEY' : apiKeyInput.value.trim();
+      const modelName = modelNameInput.value.trim() || 'gemini-3.8-flash';
+
+      if (!useInvalidKey && !apiKey) {
+        return;
+      }
+
+      // Сброс
+      statusCodeEl.textContent = '-';
+      responsePreviewEl.textContent = '- Запрос... -';
+      corsErrorEl.style.display = 'none';
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const payload = {
+        contents: [{
+          parts: [{ text: 'Ответь одним словом: ok' }]
+        }]
+      };
+
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        statusCodeEl.textContent = `HTTP ${response.status} ${response.statusText}`;
+        const text = await response.text();
+
+        try {
+          const data = JSON.parse(text);
+          const jsonText = JSON.stringify(data, null, 2);
+          responsePreviewEl.textContent = jsonText.slice(0, 400) + (jsonText.length > 400 ? '...' : '');
+        } catch {
+          responsePreviewEl.textContent = text.slice(0, 400) + (text.length > 400 ? '...' : '');
+        }
+      } catch (error) {
+        statusCodeEl.textContent = '-';
+        corsErrorEl.textContent = `CORS или сеть: ${error.name} — ${error.message}`;
+        corsErrorEl.style.display = 'block';
+        responsePreviewEl.textContent = '-';
+      }
+    }
+
+    // События
+    apiKeyInput.addEventListener('input', () => {
+      checkWithKeyBtn.disabled = !apiKeyInput.value.trim();
+    });
+
+    checkWithKeyBtn.addEventListener('click', () => {
+      checkAPI(false);
+    });
+
+    checkWithoutKeyBtn.addEventListener('click', () => {
+      checkAPI(true);
+    });
+
+    initEnvironment();
+    checkWithKeyBtn.disabled = !apiKeyInput.value.trim();
+  </script>
+</body>
+</html>

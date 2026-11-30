@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Write(src/**)",
+      "Write(content/**)",
+      "Write(тесты/**)",
+      "Write(сборка/**)",
+      "Write(docs/**)",
+      "Write(отчёты/**)",
+      "Write(tools/**)",
+      "Write(.agents/**)",
+      "Bash(python check.py*)",
+      "Bash(python build.py*)",
+      "Bash(python test.py*)",
+      "Bash(python tools/structure_check.py*)",
+      "Bash(python tools/smoke.py*)",
+      "Bash(python tools/serve.py*)",
+      "Bash(node тесты/*.test.js)"
+    ],
+    "deny": [
+      "Write(.env)",
+      "Write(материалы/**)",
+      "Bash(git push*)"
+    ]
+  },
+  "model": {
+    "профиль": "polza-deepseek",
+    "запасной": "deepseek-chat",
+    "правило": "ключи только из окружения, в файлы не пишем"
+  },
+  "hooks": {
+    "pre_tool_use:terminal": "powershell -NoProfile -ExecutionPolicy Bypass -File .openhands/hooks/validate-bash.ps1",
+    "pre_tool_use:file_editor": "powershell -NoProfile -ExecutionPolicy Bypass -File .openhands/hooks/validate-write.ps1",
+    "после_задачи": "python check.py --brief"
+  },
+  "rules": [
+    ".openhands/rules/code-style.md",
+    ".openhands/rules/testing.md",
+    ".openhands/rules/content.md",
+    ".openhands/rules/data.md",
+    ".openhands/rules/api-conventions.md"
+  ]
+}

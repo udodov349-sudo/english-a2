@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#12141a"/>
+<rect x="96" y="132" width="320" height="248" rx="28" fill="none" stroke="#6fa8ff" stroke-width="18"/>
+<path d="M256 132v248" stroke="#6fa8ff" stroke-width="14"/>
+<text x="176" y="292" font-family="Arial, sans-serif" font-size="96" font-weight="700" fill="#e8eaf0" text-anchor="middle">A</text>
+<text x="336" y="292" font-family="Arial, sans-serif" font-size="96" font-weight="700" fill="#e8eaf0" text-anchor="middle">Б</text>
+</svg>

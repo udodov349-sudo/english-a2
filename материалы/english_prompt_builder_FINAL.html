@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конструктор промптов · Английский с нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#13151c;
+  --surface:#1b1e29;
+  --raised:#232735;
+  --line:#2e3344;
+  --text:#eae8e2;
+  --muted:#8c91a3;
+  --muted2:#5f6577;
+  --amber:#e8a84a;
+  --amber-dim:#7a5d2c;
+  --teal:#5cc2ab;
+  --teal-dim:#2c5249;
+  --red:#d9785f;
+  --red-dim:#5c3326;
+  --r:14px;
+  --t:.2s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(900px 500px at 10% -10%,#2a2516,transparent 60%),
+    radial-gradient(900px 600px at 100% 0%,#16242a,transparent 55%),
+    var(--bg);
+  color:var(--text);font-family:'Space Grotesk',sans-serif;
+  line-height:1.5;padding-bottom:80px;min-height:100vh;
+}
+::selection{background:var(--amber-dim);color:var(--text);}
+
+/* ── LOADING ── */
+#loadScreen{
+  position:fixed;inset:0;z-index:3000;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .4s ease;
+}
+#loadScreen.gone{opacity:0;pointer-events:none;}
+.loader-ring{
+  width:40px;height:40px;border-radius:50%;
+  border:3px solid var(--line);border-top-color:var(--amber);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-txt{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted2);}
+
+/* ── TOAST (replaces confirm + console.error) ── */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  z-index:4000;padding:12px 20px;border-radius:10px;
+  font-size:14px;font-weight:500;pointer-events:none;
+  opacity:0;transition:opacity .2s ease,transform .2s ease;
+  max-width:360px;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast.info{background:var(--raised);border:1px solid var(--line);color:var(--text);}
+#toast.success{background:var(--teal-dim);border:1px solid var(--teal);color:var(--teal);}
+#toast.error{background:var(--red-dim);border:1px solid var(--red);color:var(--red);}
+
+/* ── CONFIRM DIALOG (replaces browser confirm) ── */
+#confirmOverlay{
+  position:fixed;inset:0;z-index:2500;background:#000b;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;transition:opacity .2s ease;pointer-events:none;
+}
+#confirmOverlay.show{opacity:1;pointer-events:all;}
+.confirm-box{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:28px;max-width:380px;width:100%;
+}
+.confirm-box h4{font-family:'Fraunces',serif;font-size:20px;margin-bottom:8px;}
+.confirm-box p{color:var(--muted);font-size:14px;margin-bottom:20px;}
+.confirm-actions{display:flex;gap:8px;justify-content:flex-end;}
+.confirm-cancel{background:var(--raised);border:1px solid var(--line);color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:13.5px;padding:9px 16px;border-radius:8px;cursor:pointer;transition:border-color var(--t);}
+.confirm-cancel:hover{border-color:var(--muted2);}
+.confirm-ok{background:var(--red-dim);border:1px solid var(--red);color:var(--red);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:8px;cursor:pointer;transition:background var(--t);}
+.confirm-ok:hover{background:#7a3d2f;}
+
+/* ── STORAGE WARNING ── */
+.storage-warn{
+  background:#d9785f18;border-bottom:1px solid var(--red-dim);
+  padding:11px 24px;font-size:13px;color:var(--red);
+  display:flex;align-items:center;gap:10px;
+}
+.storage-warn.hidden{display:none;}
+
+/* ── MODAL BASE ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:999;background:#000c;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:1;transition:opacity var(--t);overflow-y:auto;
+}
+.modal-overlay.hidden{opacity:0;pointer-events:none;}
+.modal-box{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);width:100%;padding:36px;position:relative;
+}
+
+/* ── ONBOARDING ── */
+#onboard .modal-box{max-width:540px;}
+.onboard-box h2{font-family:'Fraunces',serif;font-size:26px;margin-bottom:14px;}
+.onboard-box>p{color:var(--muted);font-size:15px;margin-bottom:14px;}
+.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.steps li{counter-increment:s;display:flex;gap:12px;font-size:14px;color:var(--muted);align-items:flex-start;}
+.steps li::before{content:counter(s);min-width:24px;height:24px;border-radius:50%;background:var(--amber-dim);border:1px solid var(--amber);color:var(--amber);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.steps li b{color:var(--text);}
+.onboard-start{background:var(--amber);color:#211606;border:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;padding:13px 28px;border-radius:10px;cursor:pointer;width:100%;transition:background var(--t);}
+.onboard-start:hover{background:#f2bb63;}
+
+/* ── RESTART MODAL ── */
+#restartModal .modal-box{max-width:620px;}
+.modal-box h3{font-family:'Fraunces',serif;font-size:22px;margin-bottom:12px;}
+.modal-box>p{color:var(--muted);font-size:14px;margin-bottom:16px;}
+.modal-prompt-wrap{background:#0e1017;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px;max-height:min(320px,50vh);overflow-y:auto;}
+.modal-prompt-wrap code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.65;color:#d6d3c9;white-space:pre-wrap;word-wrap:break-word;display:block;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}
+.modal-close-btn{background:var(--raised);border:1px solid var(--line);color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:13.5px;padding:9px 16px;border-radius:8px;cursor:pointer;transition:border-color var(--t);}
+.modal-close-btn:hover{border-color:var(--muted2);}
+
+/* ── LAYOUT ── */
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px 0;}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-dim);}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(34px,5.5vw,54px);line-height:1.05;letter-spacing:-.01em;margin-bottom:18px;}
+h1 em{font-style:italic;font-weight:500;color:var(--amber);}
+.lede{color:var(--muted);font-size:17px;max-width:60ch;margin-bottom:40px;}
+
+/* ── PANEL ── */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-bottom:28px;}
+.panel-title{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.panel-sub{font-size:13px;color:var(--muted2);margin-bottom:20px;}
+
+/* ── FORM ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.f{display:flex;flex-direction:column;gap:7px;}
+.f.full{grid-column:1/-1;}
+.f label{font-size:13px;color:var(--muted);font-weight:500;}
+.f .hint{font-size:12px;color:var(--muted2);}
+.field-wrap{position:relative;}
+.field-warn{
+  font-size:11.5px;color:var(--amber);margin-top:4px;
+  display:none;
+}
+.field-warn.show{display:block;}
+input[type=text],textarea{
+  background:var(--raised);border:1px solid var(--line);color:var(--text);
+  font-family:'Space Grotesk',sans-serif;font-size:15px;padding:11px 13px;
+  border-radius:9px;outline:none;width:100%;
+  transition:border-color var(--t),box-shadow var(--t);
+}
+textarea{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6;resize:vertical;min-height:100px;}
+input:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-dim);}
+input.empty-warn{border-color:var(--amber);}
+.lvl-row{display:flex;gap:8px;}
+.lvl-btn{flex:1;background:var(--raised);border:1px solid var(--line);color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:500;padding:10px 8px;border-radius:9px;cursor:pointer;transition:all var(--t);}
+.lvl-btn:hover{border-color:var(--muted2);color:var(--text);}
+.lvl-btn.on,[aria-pressed=true].lvl-btn{background:var(--amber-dim);border-color:var(--amber);color:#fff3df;}
+
+/* ── JOURNAL ── */
+.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.stat-row{display:flex;align-items:center;justify-content:space-between;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.stat-label{font-size:13px;color:var(--muted);}
+.stat-val{font-family:'Fraunces',serif;font-size:30px;color:var(--amber);}
+.prog-wrap{margin-bottom:12px;}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted2);margin-bottom:6px;}
+.prog-track{height:6px;background:var(--raised);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--teal));border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.prog-note{font-size:12px;color:var(--muted2);margin-top:5px;transition:color var(--t);}
+.prog-note.alert{color:var(--red);}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.mbtn{background:var(--surface);border:1px solid var(--line);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:13px;padding:7px 12px;border-radius:7px;cursor:pointer;transition:all var(--t);}
+.mbtn:hover{border-color:var(--muted2);}
+.autosave{font-size:12px;color:var(--muted2);margin-top:6px;min-height:18px;opacity:0;transition:opacity var(--t);}
+.autosave.show{opacity:1;}
+.danger-zone{margin-top:16px;padding:14px 16px;border:1px solid var(--red-dim);border-radius:10px;background:#d9785f08;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.danger-zone>span{font-size:13px;color:var(--muted2);flex-shrink:0;}
+.danger-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.danger-btn{background:transparent;border:1px solid var(--red-dim);color:var(--red);font-family:'Space Grotesk',sans-serif;font-size:13px;padding:7px 12px;border-radius:7px;cursor:pointer;transition:all var(--t);}
+.danger-btn:hover{background:var(--red-dim);}
+
+/* ── TESTS ── */
+.test-add-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.test-add-row input{width:80px;flex:none;}
+.t-hist{margin-top:14px;display:flex;flex-direction:column;gap:7px;}
+.t-item{display:flex;align-items:center;gap:10px;font-size:13px;}
+.t-item .bar{flex:1;height:7px;background:var(--raised);border-radius:4px;overflow:hidden;}
+.t-item .fill{height:100%;border-radius:4px;transition:width .5s ease;}
+.t-item .pct{width:38px;text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--text);}
+.t-item .dt{width:52px;color:var(--muted2);font-size:11.5px;}
+.t-item .tr{font-size:13px;width:16px;}
+.t-stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+.t-stat{font-size:13px;color:var(--muted);}
+.t-stat b{color:var(--text);}
+.t-stat.up b{color:var(--teal);}
+.t-stat.dn b{color:var(--red);}
+.empty{color:var(--muted2);font-size:13px;font-style:italic;}
+.export-row{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.export-row>span{font-size:13px;color:var(--muted2);}
+
+/* ── UTILITY ── */
+.utility-panel{background:#d9785f08;border:1px solid var(--red-dim);border-radius:var(--r);padding:20px 24px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.utility-left{display:flex;flex-direction:column;gap:4px;}
+.utility-name{font-weight:600;font-size:15px;color:var(--red);}
+.utility-desc{font-size:13px;color:var(--muted2);}
+.utility-btn{background:var(--red-dim);border:1px solid var(--red);color:var(--red);font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:background var(--t);}
+.utility-btn:hover{background:#7a3d2f;}
+
+/* ── PATH ── */
+.path-title{font-family:'Fraunces',serif;font-size:26px;font-weight:600;margin-bottom:8px;}
+.path-sub{color:var(--muted);font-size:14px;margin-bottom:44px;}
+.path{position:relative;padding-left:46px;}
+.path::before{content:"";position:absolute;left:17px;top:10px;bottom:30px;width:2px;background:linear-gradient(to bottom,var(--amber),var(--teal));opacity:.35;}
+.stage{position:relative;margin-bottom:18px;}
+.stage-node{position:absolute;left:-46px;top:2px;width:36px;height:36px;border-radius:50%;background:var(--raised);border:2px solid var(--amber);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber);z-index:1;user-select:none;}
+.stage-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;cursor:pointer;border:none;background:none;width:100%;text-align:left;color:var(--text);font-family:'Space Grotesk',sans-serif;transition:background var(--t);}
+.stage-head:hover{background:#ffffff04;}
+.stage-head:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;}
+.s-left{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.s-name{font-weight:600;font-size:15.5px;}
+.s-desc{font-size:13px;color:var(--muted);}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:var(--teal);border:1px solid var(--teal-dim);background:#5cc2ab14;padding:2px 7px;border-radius:5px;flex-shrink:0;white-space:nowrap;}
+.badge.am{color:var(--amber);border-color:var(--amber-dim);background:#e8a84a14;}
+.chev{color:var(--muted2);transition:transform var(--t);flex-shrink:0;}
+.stage.open .chev{transform:rotate(180deg);}
+.s-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.stage.open .s-body{max-height:1400px;}
+.s-inner{padding:0 20px 22px;}
+.prompt-block{background:#0e1017;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;max-height:360px;overflow-y:auto;}
+.prompt-block code{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.65;color:#d6d3c9;white-space:pre-wrap;word-wrap:break-word;display:block;}
+.p-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.sit-box{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.sit-text{font-size:14px;color:var(--muted);flex:1;}
+.sit-text b{color:var(--text);display:block;margin-bottom:2px;font-size:13px;}
+.spin-btn{background:var(--surface);border:1px solid var(--line);color:var(--muted2);font-size:18px;width:36px;height:36px;border-radius:8px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all var(--t);}
+.spin-btn:hover{border-color:var(--amber);color:var(--amber);}
+.spin-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.spin-btn.anim{animation:spin1 .3s ease;}
+@keyframes spin1{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.s-tip{font-size:12.5px;color:var(--muted2);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.s-tip.am{color:var(--amber);}
+.copy-btn{background:var(--amber);color:#211606;border:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background var(--t),transform .1s ease;}
+.copy-btn:hover{background:#f2bb63;}
+.copy-btn:active{transform:scale(.97);}
+.copy-btn.copied{background:var(--teal);color:#0c2620;}
+.copy-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.help-btn{background:none;border:1px solid var(--line);color:var(--muted2);font-family:'Space Grotesk',sans-serif;font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer;transition:all var(--t);}
+.help-btn:hover{border-color:var(--muted);color:var(--muted);}
+.help-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.nudge{
+  font-size:13px;color:var(--teal);
+  margin:-18px 0 22px;
+  opacity:1;transition:opacity .4s ease;
+}
+.nudge.hidden{opacity:0;pointer-events:none;}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;gap:8px;margin-bottom:28px;
+}
+.tab{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:12px 18px;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--muted);font-family:'Space Grotesk',sans-serif;
+  cursor:pointer;transition:all var(--t);min-width:140px;
+  position:relative;
+}
+.tab:hover{border-color:var(--muted2);color:var(--text);}
+.tab:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.tab.active{
+  background:var(--raised);border-color:var(--amber);color:var(--text);
+}
+.tab.active::after{
+  content:"";position:absolute;bottom:-1px;left:18px;right:18px;
+  height:2px;background:var(--amber);border-radius:2px 2px 0 0;
+}
+.tab-top{display:flex;align-items:center;gap:8px;}
+.tab-icon{font-size:18px;line-height:1;}
+.tab-badge{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;
+  background:var(--teal-dim);color:var(--teal);
+  border:1px solid var(--teal-dim);
+  padding:1px 6px;border-radius:20px;
+  white-space:nowrap;
+}
+.tab-text{font-size:14px;font-weight:600;line-height:1.2;}
+.tab-hint{font-size:11px;color:var(--muted2);line-height:1;}
+.tab.active .tab-hint{color:var(--amber);}
+.tab-panel{display:block;}
+.tab-panel.hidden{display:none;}
+
+@media(max-width:480px){
+  .tabs{flex-direction:row;}
+  .tab{min-width:0;flex:1;padding:10px 12px;}
+  .tab-hint{display:none;}
+  .tab-badge{display:none;}
+}
+
+/* ── PREP ── */
+.prep-item{background:var(--surface);}
+.prep-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;cursor:pointer;border:none;background:none;width:100%;text-align:left;color:var(--text);font-family:'Space Grotesk',sans-serif;transition:opacity var(--t);}
+.prep-head:hover{opacity:.8;}
+.prep-head:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px;}
+.prep-left{display:flex;align-items:center;gap:14px;min-width:0;}
+.prep-num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber);background:var(--amber-dim);border:1px solid var(--amber);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.prep-info{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.prep-name{font-weight:600;font-size:14.5px;}
+.prep-when{font-size:12px;color:var(--muted2);}
+.prep-body{overflow:hidden;transition:max-height .3s ease;}
+.prep-body.hidden{display:none;}
+.prep-inner{padding:4px 0 18px 42px;}
+.prep-field{margin-bottom:14px;}
+.prep-field-label{font-size:13px;color:var(--muted);display:block;margin-bottom:7px;}
+.prep-input{background:var(--raised);border:1px solid var(--line);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:14px;padding:10px 13px;border-radius:9px;outline:none;width:100%;max-width:480px;transition:border-color var(--t),box-shadow var(--t);}
+.prep-input:focus{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-dim);}
+
+footer{max-width:880px;margin:60px auto 0;padding:24px 24px 0;color:var(--muted2);font-size:12.5px;border-top:1px solid var(--line);}
+
+@media(max-width:640px){
+  .grid2,.jgrid{grid-template-columns:1fr;}
+  .wrap{padding-top:36px;}
+  .path{padding-left:38px;}
+  .stage-node{left:-38px;width:30px;height:30px;font-size:11px;}
+  .utility-panel,.danger-zone{flex-direction:column;align-items:flex-start;}
+  .modal-overlay{padding:12px;align-items:flex-end;}
+  .modal-box{border-radius:var(--r) var(--r) 0 0;padding:24px;}
+  .modal-prompt-wrap{max-height:40vh;}
+  .modal-actions,.confirm-actions{justify-content:stretch;}
+  .modal-actions .copy-btn,.modal-actions .modal-close-btn,
+  .confirm-actions button{flex:1;justify-content:center;}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadScreen" role="status" aria-live="polite" aria-label="Загрузка журнала">
+  <div class="loader-ring"></div>
+  <p class="loader-txt">Загружаем журнал...</p>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="alert" aria-live="assertive"></div>
+
+<!-- CUSTOM CONFIRM -->
+<div id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-box">
+    <h4 id="confirmTitle"></h4>
+    <p id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-cancel" id="confirmCancel">Отмена</button>
+      <button type="button" class="confirm-ok" id="confirmOk">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORAGE WARNING -->
+<div class="storage-warn hidden" id="storageWarn" role="alert">
+  ⚠️ Хранилище недоступно: файл открыт локально, а не в Claude.ai. Данные сбросятся при закрытии вкладки.
+</div>
+
+<!-- ONBOARDING -->
+<div class="modal-overlay hidden" id="onboard"
+     role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+  <div class="modal-box onboard-box">
+    <h2 id="onboardTitle">Добро пожаловать 👋</h2>
+    <p>Конструктор собирает промпты под тебя и ведёт журнал курса между чатами.</p>
+    <ol class="steps">
+      <li><b>Начни с вкладки «Подготовка»</b> — 6 техник обучения для старта. Подставь навык, скопируй промпт, отправь в Claude.</li>
+      <li><b>Заполни параметры во вкладке «Курс»</b> — уровень, цель, тема. Промпты пересоберутся автоматически.</li>
+      <li><b>Начни с ступени ★</b> — отправь один раз в начало нового чата. Задаёт правила на весь курс.</li>
+      <li><b>Занимайся каждый день</b> — ступени 1–4 по порядку. После занятия нажми «+1» в Журнале.</li>
+      <li><b>Вставляй саммари</b> — ответ модели на ступень 4 копируй в Журнал. Следующие промпты подхватят контекст.</li>
+      <li><b>Каждые 7 занятий</b> — тест (ступень 5), результат занеси в историю.</li>
+    </ol>
+    <button type="button" class="onboard-start" id="onboardStart">Понятно, начинаем →</button>
+  </div>
+</div>
+
+<!-- RESTART MODAL -->
+<div class="modal-overlay hidden" id="restartModal"
+     role="dialog" aria-modal="true" aria-labelledby="restartTitle">
+  <div class="modal-box">
+    <h3 id="restartTitle">↩ Промпт для перезапуска чата</h3>
+    <p>Открой новый чат, вставь этот промпт первым — модель продолжит с того же места.</p>
+    <div class="modal-prompt-wrap">
+      <code id="restartCode"></code>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="modal-close-btn" id="restartClose" aria-label="Закрыть">Закрыть</button>
+      <button type="button" class="copy-btn" id="restartCopy" aria-label="Скопировать промпт перезапуска">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>
+        Скопировать
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div id="pageContent" style="opacity:0;transition:opacity .4s ease;">
+  <div class="storage-warn hidden" id="storageWarnTop"></div>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow" aria-hidden="true">конструктор · english by immersion · v6</div>
+      <h1>От нуля до переговоров —<br><em>один путь, шесть ступеней.</em></h1>
+      <p class="lede">Заполни параметры — соберутся промпты с нарастающей сложностью. Журнал хранит прогресс между чатами.</p>
+    </header>
+
+    <main>
+      <!-- TABS -->
+      <div class="tabs" role="tablist" aria-label="Разделы конструктора">
+        <button type="button" class="tab" id="tab-prep" role="tab"
+          aria-selected="false" aria-controls="panel-prep">
+          <div class="tab-top">
+            <span class="tab-icon">🎯</span>
+            <span class="tab-badge">6 техник</span>
+          </div>
+          <span class="tab-text">Подготовка</span>
+          <span class="tab-hint">Перед стартом курса</span>
+        </button>
+        <button type="button" class="tab active" id="tab-course" role="tab"
+          aria-selected="true" aria-controls="panel-course">
+          <div class="tab-top">
+            <span class="tab-icon">📚</span>
+          </div>
+          <span class="tab-text">Курс</span>
+          <span class="tab-hint">Основной раздел</span>
+        </button>
+      </div>
+      <div class="nudge" id="prepNudge" aria-live="polite">
+        ← Первый раз? Загляни в «Подготовку» — там 6 техник которые ускорят старт
+      </div>
+
+      <!-- TAB: PREP -->
+      <div id="panel-prep" role="tabpanel" aria-labelledby="tab-prep" class="tab-panel hidden">
+        <section aria-labelledby="prepTitle" class="panel">
+          <p class="panel-title"><span id="prepTitle">Подготовительный этап</span></p>
+          <p class="panel-sub">6 универсальных техник обучения — используй до старта курса или в любой момент когда застрял. Подставь своё значение и скопируй готовый промпт.</p>
+          <div id="prepList"></div>
+        </section>
+      </div>
+
+      <!-- TAB: COURSE -->
+      <div id="panel-course" role="tabpanel" aria-labelledby="tab-course" class="tab-panel">
+        <!-- PARAMS -->
+        <section aria-labelledby="paramsTitle" class="panel">
+          <p class="panel-title">
+            <span id="paramsTitle">Параметры</span>
+            <button type="button" class="help-btn" id="showHelp" aria-label="Показать инструкцию">? Как пользоваться</button>
+          </p>
+          <div class="grid2">
+            <div class="f full">
+              <label id="lvlLabel">Твой текущий уровень</label>
+              <div class="lvl-row" role="group" aria-labelledby="lvlLabel">
+                <button type="button" class="lvl-btn on" data-level="начальный (A1–A2)" aria-pressed="true">Начальный</button>
+                <button type="button" class="lvl-btn" data-level="средний (B1)" aria-pressed="false">Средний</button>
+                <button type="button" class="lvl-btn" data-level="выше среднего (B2)" aria-pressed="false">Выше среднего</button>
+              </div>
+            </div>
+            <div class="f">
+              <label for="goal">Зачем учишь язык</label>
+              <div class="field-wrap">
+                <input type="text" id="goal" placeholder="напр. бизнес-общение, переезд, IT" aria-describedby="goalWarn goalHint">
+              </div>
+              <span id="goalHint" class="hint">Влияет на ситуации в ролевом диалоге</span>
+              <span id="goalWarn" class="field-warn" role="alert">Заполни — без этого промпты будут с заглушкой</span>
+            </div>
+            <div class="f">
+              <label for="interest">Тема, которая тебе интересна</label>
+              <input type="text" id="interest" placeholder="напр. трейдинг, биохакинг, автомобили" aria-describedby="interestWarn">
+              <span id="interestWarn" class="field-warn" role="alert">Заполни — без этого тема в промптах будет пустой</span>
+            </div>
+            <div class="f full">
+              <label for="event">Конкретное событие <span class="hint">(необязательно — для финальной ступени)</span></label>
+              <input type="text" id="event" placeholder="напр. переговоры с американскими партнёрами">
+            </div>
+          </div>
+        </section>
+
+        <!-- JOURNAL -->
+        <section aria-labelledby="journalTitle" class="panel">
+          <p class="panel-title">
+            <span id="journalTitle">Журнал курса</span>
+            <span id="storageFlag" aria-live="polite" style="font-weight:400;color:var(--muted2);font-size:11px;"></span>
+          </p>
+          <p class="panel-sub">После занятия: нажми «+1», вставь саммари — следующий промпт подхватит контекст автоматически.</p>
+          <div class="jgrid">
+            <div>
+              <div class="stat-row">
+                <span class="stat-label" id="lessonLabel">Занятий пройдено</span>
+                <span class="stat-val" id="lessonCount" aria-labelledby="lessonLabel" aria-live="polite">0</span>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-label">
+                  <span id="progLabel">До следующего теста</span>
+                  <span id="progFrac" aria-live="polite">0 / 7</span>
+                </div>
+                <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBar" aria-valuenow="0" aria-label="Прогресс до следующего теста">
+                  <div class="prog-fill" id="progFill" style="width:0%"></div>
+                </div>
+                <div class="prog-note" id="progNote" aria-live="polite"></div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="mbtn" id="incLesson" aria-label="Добавить одно занятие">+1 занятие</button>
+              </div>
+            </div>
+            <div>
+              <label for="summaryBox" style="font-size:13px;color:var(--muted);font-weight:500;display:block;margin-bottom:7px;">Последнее саммари</label>
+              <textarea id="summaryBox" placeholder="Вставь саммари из ответа модели (ступень 4). Оно автоматически попадёт в следующие промпты..." aria-describedby="autosave"></textarea>
+              <div class="autosave" id="autosave" aria-live="polite"></div>
+            </div>
+          </div>
+          <div style="margin-top:22px;padding-top:20px;border-top:1px solid var(--line);">
+            <p style="font-size:13px;color:var(--muted);font-weight:500;margin-bottom:10px;" id="testHistTitle">История еженедельных тестов</p>
+            <div class="test-add-row" role="group" aria-labelledby="testHistTitle">
+              <input type="text" id="testIn" placeholder="напр. 72" inputmode="numeric" aria-label="Результат теста в процентах" style="width:80px;">
+              <span style="color:var(--muted2);font-size:13px;" aria-hidden="true">% правильных</span>
+              <button type="button" class="mbtn" id="addTest" aria-label="Добавить результат теста">Добавить результат</button>
+            </div>
+            <div class="t-hist" id="tHist" aria-live="polite"></div>
+            <div class="t-stats" id="tStats" aria-live="polite"></div>
+          </div>
+          <div class="export-row">
+            <span>Резервная копия:</span>
+            <button type="button" class="mbtn" id="exportBtn">Скопировать журнал</button>
+          </div>
+          <div class="danger-zone" role="group" aria-label="Необратимые действия">
+            <span>⚠️ Необратимые действия</span>
+            <div class="danger-btns">
+              <button type="button" class="danger-btn" id="resetLesson">Сбросить счётчик</button>
+              <button type="button" class="danger-btn" id="clearAll">Сбросить весь журнал</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESTART UTILITY -->
+        <div class="utility-panel" role="complementary" aria-label="Перезапуск чата">
+          <div class="utility-left">
+            <div class="utility-name">↩ Перезапуск чата</div>
+            <div class="utility-desc">Когда чат переполнился и модель начала путаться — перенеси контекст одной кнопкой.</div>
+          </div>
+          <button type="button" class="utility-btn" id="restartBtn" aria-haspopup="dialog">Сформировать промпт →</button>
+        </div>
+
+        <!-- PATH -->
+        <section aria-labelledby="pathTitle">
+          <h2 class="path-title" id="pathTitle">Путь обучения</h2>
+          <p class="path-sub">Открывай ступени по порядку. Ступени 2–5 сами подставят номер занятия и саммари из журнала.</p>
+          <div class="path" id="path" role="list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <footer role="contentinfo">Веди все ступени в одном чате. Если диалог переполнился — нажми «Перезапуск чата» выше.</footer>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────
+const S={
+  level:"начальный (A1–A2)",
+  goal:"",interest:"",event:"",situation:"",
+  lessonCount:0,lastSummary:"",
+  testHistory:[],onboarded:false,prepVisited:false
+};
+const KEY='eng-v6';
+let autoSummaryTimer=null;
+let autoParamTimer=null;
+let storageOk=false;
+
+// ─── TOAST ───────────────────────────────────────────────
+let toastTimer=null;
+function toast(msg,type='info',duration=2500){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.className=`show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{el.className=type;},duration);
+}
+
+// ─── CUSTOM CONFIRM ──────────────────────────────────────
+function customConfirm(title,msg){
+  return new Promise(resolve=>{
+    const ov=document.getElementById('confirmOverlay');
+    document.getElementById('confirmTitle').textContent=title;
+    document.getElementById('confirmMsg').textContent=msg;
+    ov.classList.add('show');
+    const ok=document.getElementById('confirmOk');
+    const cancel=document.getElementById('confirmCancel');
+    function cleanup(result){
+      ov.classList.remove('show');
+      ok.removeEventListener('click',onOk);
+      cancel.removeEventListener('click',onCancel);
+      resolve(result);
+    }
+    function onOk(){cleanup(true);}
+    function onCancel(){cleanup(false);}
+    ok.addEventListener('click',onOk);
+    cancel.addEventListener('click',onCancel);
+    ok.focus();
+  });
+}
+
+// ─── STORAGE ─────────────────────────────────────────────
+async function detectStorage(){
+  try{
+    await window.storage.set('__ping__','1');
+    await window.storage.delete('__ping__');
+    storageOk=true;
+  }catch(e){
+    storageOk=false;
+    document.getElementById('storageWarn').classList.remove('hidden');
+    document.getElementById('storageFlag').textContent='· хранение недоступно';
+  }
+}
+async function persist(){
+  if(!storageOk)return;
+  try{
+    await window.storage.set(KEY,JSON.stringify({
+      level:S.level,goal:S.goal,interest:S.interest,event:S.event,
+      situation:S.situation,
+      lessonCount:S.lessonCount,lastSummary:S.lastSummary,
+      testHistory:S.testHistory.slice(-50),onboarded:S.onboarded,
+      prepVisited:S.prepVisited
+    }));
+  }catch(e){
+    toast('Не удалось сохранить данные','error');
+  }
+}
+async function loadAll(){
+  await detectStorage();
+  if(storageOk){
+    try{
+      const r=await window.storage.get(KEY);
+      if(r&&r.value){
+        const d=JSON.parse(r.value);
+        Object.assign(S,{
+          level:d.level||S.level,
+          goal:d.goal||'',interest:d.interest||'',event:d.event||'',
+          situation:d.situation||'',
+          lessonCount:d.lessonCount||0,lastSummary:d.lastSummary||'',
+          testHistory:d.testHistory||[],onboarded:d.onboarded||false,
+          prepVisited:d.prepVisited||false
+        });
+        document.getElementById('storageFlag').textContent='· журнал загружен';
+      } else {
+        document.getElementById('storageFlag').textContent='· новый журнал';
+      }
+    }catch(e){
+      document.getElementById('storageFlag').textContent='· новый журнал';
+      toast('Ошибка загрузки журнала','error');
+    }
+  }
+  initUI();
+  hideLoader();
+}
+function hideLoader(){
+  const ls=document.getElementById('loadScreen');
+  const pg=document.getElementById('pageContent');
+  ls.classList.add('gone');
+  pg.style.opacity='1';
+  setTimeout(()=>ls.remove(),500);
+}
+
+// ─── FIELD VALIDATION ────────────────────────────────────
+function validateFields(){
+  const fields=[
+    {id:'goal',warnId:'goalWarn'},
+    {id:'interest',warnId:'interestWarn'}
+  ];
+  fields.forEach(({id,warnId})=>{
+    const inp=document.getElementById(id);
+    const warn=document.getElementById(warnId);
+    const empty=!inp.value.trim();
+    warn.classList.toggle('show',empty);
+    inp.classList.toggle('empty-warn',empty);
+  });
+}
+
+// ─── SITUATIONS ──────────────────────────────────────────
+const POOLS={
+  business:["Small talk с партнёром перед созвоном","Прошу перенести встречу","Представляюсь коллеге на онлайн-встрече","Уточняю дедлайн у менеджера","Объясняю проблему с поставкой и предлагаю решение","Прощаюсь после переговоров и благодарю","Прошу выслать документы на почту","Уточняю условия контракта по телефону","Предлагаю скидку и объясняю условия","Открываю встречу и задаю повестку"],
+  it:["Объясняю баг на стендапе","Прошу ревью пул-реквеста","Спрашиваю про конфигурацию сервера","Описываю новую фичу продакт-менеджеру","Задаю вопрос в Slack про библиотеку","Обсуждаю архитектуру API с тимлидом","Комментирую код на ревью","Объясняю технический долг нетехническому менеджеру","Провожу онбординг нового разработчика","Докладываю статус на ретроспективе"],
+  relocation:["Звоню арендодателю и спрашиваю про условия","Оформляю счёт в банке","Представляюсь соседям","Объясняю ситуацию в службе поддержки","Ищу товар в супермаркете с помощью сотрудника","Уточняю расписание транспорта","Обсуждаю ремонт с мастером","Записываюсь на курсы онлайн","Разговариваю с врачом на приёме","Подаю жалобу управляющей компании"],
+  interview:["Рассказываю о своём опыте","Отвечаю на 'Почему хотите работать у нас?'","Спрашиваю про условия работы","Объясняю почему ушёл с прошлого места","Рассказываю о сильных сторонах","Обсуждаю зарплатные ожидания","Отвечаю на стрессовый вопрос HR","Спрашиваю про следующие шаги найма"],
+  default:["Заказываю кофе и спрашиваю про Wi-Fi","Регистрируюсь в отеле","Покупаю билет и уточняю остановку","Прошу коллегу объяснить задачу","Small talk о погоде и планах","Заказываю еду и уточняю состав","Спрашиваю дорогу у прохожего","Записываюсь к врачу по телефону","Возвращаю товар и прошу замену","Разговариваю с попутчиком в самолёте"]
+};
+function detectPool(g){
+  const t=(g||'').toLowerCase();
+  const kw={business:['бизнес','переговор','продаж','клиент','партнёр','офис','сделк'],it:['it','программ','разработ','код','software','backend','frontend','девопс'],relocation:['переезд','эмигр','жить за','другой стран','виза','внж','гражданств'],interview:['собеседован','найм','вакансия','работодател','резюм','hr','job']};
+  const scores=Object.fromEntries(Object.keys(kw).map(k=>[k,0]));
+  for(const[k,words] of Object.entries(kw)) for(const w of words) if(t.includes(w)) scores[k]++;
+  const best=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0];
+  return best[1]>0?POOLS[best[0]]:POOLS.default;
+}
+function randomSit(ex){
+  const p=detectPool(S.goal),f=p.filter(s=>s!==ex);
+  return f[Math.floor(Math.random()*f.length)]||p[0];
+}
+
+// ─── HELPERS ─────────────────────────────────────────────
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function ctx(){
+  if(!S.lastSummary.trim())return'';
+  return`\n\nКонтекст с прошлого занятия:\n"""\n${S.lastSummary.trim()}\n"""\nОпирайся на него при проверке.`;
+}
+function G(){return S.goal.trim()||'бизнес-общение';}
+function I(){return S.interest.trim()||'интересную тебе тему';}
+function E(){return S.event.trim()||'важный разговор на английском';}
+
+// ─── FOCUS TRAP ──────────────────────────────────────────
+function trapFocus(modal){
+  const sel='button:not([disabled]),input,textarea,select,[tabindex]:not([tabindex="-1"])';
+  const nodes=[...modal.querySelectorAll(sel)];
+  const first=nodes[0],last=nodes[nodes.length-1];
+  function handler(e){
+    if(e.key!=='Tab')return;
+    if(e.shiftKey){if(document.activeElement===first){e.preventDefault();last.focus();}}
+    else{if(document.activeElement===last){e.preventDefault();first.focus();}}
+  }
+  modal._trap=handler;
+  modal.addEventListener('keydown',handler);
+  if(first)setTimeout(()=>first.focus(),10);
+}
+function releaseFocus(modal){
+  if(modal._trap){modal.removeEventListener('keydown',modal._trap);delete modal._trap;}
+}
+function openModal(id){
+  const m=document.getElementById(id);
+  m.classList.remove('hidden');
+  trapFocus(m);
+  function onEsc(e){if(e.key==='Escape'){closeModal(id);m.removeEventListener('keydown',onEsc);}}
+  m.addEventListener('keydown',onEsc);
+  // click overlay to close
+  function onOvClick(e){if(e.target===m){closeModal(id);m.removeEventListener('click',onOvClick);}}
+  m.addEventListener('click',onOvClick);
+}
+function closeModal(id){
+  const m=document.getElementById(id);
+  m.classList.add('hidden');
+  releaseFocus(m);
+}
+
+// ─── PROGRESS ────────────────────────────────────────────
+function updateProgress(){
+  const cnt=S.lessonCount;
+  document.getElementById('lessonCount').textContent=cnt;
+  const inCycle=cnt%7,pct=Math.round(inCycle/7*100),remaining=7-inCycle;
+  const fill=document.getElementById('progFill');
+  fill.style.width=pct+'%';
+  document.getElementById('progBar').setAttribute('aria-valuenow',pct);
+  document.getElementById('progFrac').textContent=inCycle+' / 7';
+  const note=document.getElementById('progNote'),lbl=document.getElementById('progLabel');
+  if(cnt>0&&inCycle===0){
+    lbl.textContent='Пора сдать тест!';
+    note.textContent='📋 Открой ступень 5 прямо сейчас.';
+    note.className='prog-note alert';
+  } else {
+    lbl.textContent='До следующего теста';
+    note.textContent=cnt===0?'Начни первое занятие и нажми «+1»':`Осталось ${remaining} ${remaining===1?'занятие':remaining<5?'занятия':'занятий'}`;
+    note.className='prog-note';
+  }
+}
+
+// ─── JOURNAL EVENTS ──────────────────────────────────────
+document.getElementById('incLesson').addEventListener('click',()=>{
+  S.lessonCount++;updateProgress();persist();render();
+  toast(`Занятие ${S.lessonCount} отмечено ✓`,'success');
+});
+
+document.getElementById('resetLesson').addEventListener('click',async()=>{
+  const ok=await customConfirm('Сбросить счётчик?','Число пройденных занятий обнулится. Саммари и тесты останутся.');
+  if(!ok)return;
+  S.lessonCount=0;updateProgress();persist();render();
+  toast('Счётчик сброшен','info');
+});
+
+document.getElementById('clearAll').addEventListener('click',async()=>{
+  const ok=await customConfirm('Сбросить весь журнал?','Счётчик, саммари и история тестов будут удалены. Это нельзя отменить.');
+  if(!ok)return;
+  S.lessonCount=0;S.lastSummary='';S.testHistory=[];S.situation='';
+  document.getElementById('summaryBox').value='';
+  updateProgress();renderTests();persist();render();
+  toast('Журнал очищен','info');
+});
+
+// Summary — debounced, does NOT call render on every keystroke
+document.getElementById('summaryBox').addEventListener('input',e=>{
+  S.lastSummary=e.target.value;
+  const f=document.getElementById('autosave');
+  f.textContent='Изменено...';f.classList.add('show');
+  clearTimeout(autoSummaryTimer);
+  autoSummaryTimer=setTimeout(async()=>{
+    await persist();
+    f.textContent='Автосохранено ✓';
+    render(); // only after debounce, not on every keystroke
+    setTimeout(()=>f.classList.remove('show'),2000);
+  },1200);
+});
+
+document.getElementById('addTest').addEventListener('click',()=>{
+  const inp=document.getElementById('testIn'),val=parseInt(inp.value,10);
+  if(isNaN(val)||val<0||val>100){
+    inp.focus();
+    toast('Введи число от 0 до 100','error');
+    return;
+  }
+  const dt=new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'});
+  S.testHistory.push({date:dt,score:val});
+  if(S.testHistory.length>50)S.testHistory=S.testHistory.slice(-50);
+  inp.value='';persist();renderTests();
+  toast(`Результат ${val}% сохранён ✓`,'success');
+});
+document.getElementById('testIn').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addTest').click();});
+
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const lines=[
+    `📚 ЖУРНАЛ КУРСА АНГЛИЙСКОГО`,
+    `Экспорт: ${new Date().toLocaleString('ru-RU')}`,``,
+    `Занятий: ${S.lessonCount}`,`Уровень: ${S.level}`,
+    `Цель: ${S.goal||'—'}`,`Тема: ${S.interest||'—'}`,``,
+    `Последнее саммари:`,S.lastSummary||'(пусто)',``,
+    `История тестов:`,...S.testHistory.map(t=>`${t.date}: ${t.score}%`)
+  ];
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>{
+    const b=document.getElementById('exportBtn');
+    b.textContent='Скопировано ✓';
+    toast('Журнал скопирован в буфер обмена','success');
+    setTimeout(()=>b.textContent='Скопировать журнал',2000);
+  }).catch(()=>toast('Не удалось скопировать','error'));
+});
+
+// ─── TESTS RENDER ────────────────────────────────────────
+function renderTests(){
+  const box=document.getElementById('tHist'),stats=document.getElementById('tStats');
+  if(!S.testHistory.length){
+    box.innerHTML='<div class="empty">Пока нет результатов — добавь первый после 7 занятий.</div>';
+    stats.innerHTML='';return;
+  }
+  const last=S.testHistory.slice(-8);
+  box.innerHTML=last.map((t,i)=>{
+    const prev=i>0?last[i-1].score:null;
+    const tr=prev===null?'':t.score>prev?'▲':t.score<prev?'▼':'→';
+    const tc=prev===null?'':t.score>prev?'var(--teal)':t.score<prev?'var(--red)':'var(--muted2)';
+    const bc=t.score>=80?'var(--teal)':t.score>=60?'var(--amber)':'var(--red)';
+    return`<div class="t-item" role="listitem">
+      <span class="dt">${esc(t.date)}</span>
+      <span class="bar" aria-hidden="true"><span class="fill" style="width:${t.score}%;background:${bc};"></span></span>
+      <span class="pct">${t.score}%</span>
+      <span class="tr" style="color:${tc};" aria-hidden="true">${tr}</span>
+    </div>`;
+  }).join('');
+  const all=S.testHistory;
+  const avg=Math.round(all.reduce((a,b)=>a+b.score,0)/all.length);
+  const best=Math.max(...all.map(t=>t.score));
+  const delta=all[all.length-1].score-all[0].score;
+  const dc=delta>0?'up':delta<0?'dn':'';
+  const dl=delta>0?`+${delta}% с начала`:delta<0?`${delta}% с начала`:'без изменений';
+  stats.innerHTML=`
+    <div class="t-stat">Среднее: <b>${avg}%</b></div>
+    <div class="t-stat">Лучший: <b>${best}%</b></div>
+    <div class="t-stat ${dc}">Динамика: <b>${dl}</b></div>
+    <div class="t-stat">Тестов: <b>${all.length}</b></div>`;
+}
+
+// ─── MODALS ──────────────────────────────────────────────
+document.getElementById('showHelp').addEventListener('click',()=>openModal('onboard'));
+document.getElementById('onboardStart').addEventListener('click',()=>{S.onboarded=true;persist();closeModal('onboard');});
+
+function buildRestart(){
+  const next=S.lessonCount+1;
+  return`Ты мой персональный преподаватель английского для ${G()}, уровень — ${S.level}. Продолжаем курс — предыдущий чат переполнился.\n\nПройдено занятий: ${S.lessonCount}. Следующее — ${next}.\n\nКонтекст:\n"""\n${S.lastSummary.trim()||'(нет — начни с краткого повторения пройденного)'}\n"""\n\nПравила прежние: проверка в начале, ошибки отдельным блоком, саммари в конце, честная оценка без приукрашивания.\n\nПодтверди и предложи продолжить с занятия ${next}.`;
+}
+document.getElementById('restartBtn').addEventListener('click',()=>{
+  document.getElementById('restartCode').textContent=buildRestart();
+  openModal('restartModal');
+});
+document.getElementById('restartClose').addEventListener('click',()=>closeModal('restartModal'));
+document.getElementById('restartCopy').addEventListener('click',()=>{
+  navigator.clipboard.writeText(buildRestart()).then(()=>{
+    const b=document.getElementById('restartCopy');const orig=b.innerHTML;
+    b.classList.add('copied');b.innerHTML='Скопировано ✓';
+    toast('Промпт скопирован','success');
+    setTimeout(()=>{b.classList.remove('copied');b.innerHTML=orig;},1800);
+  }).catch(()=>toast('Не удалось скопировать','error'));
+});
+
+// ─── PARAMS ──────────────────────────────────────────────
+document.querySelectorAll('.lvl-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.lvl-btn').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+    b.classList.add('on');b.setAttribute('aria-pressed','true');
+    S.level=b.dataset.level;persist();render();
+  });
+});
+// Params: debounced persist (not on every keystroke), immediate render for prompts
+['goal','interest','event'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',e=>{
+    S[id]=e.target.value;
+    validateFields();
+    render(); // immediate render so prompts update live
+    clearTimeout(autoParamTimer);
+    autoParamTimer=setTimeout(()=>persist(),1500); // persist after user pauses
+  });
+});
+
+// ─── STAGES DATA ─────────────────────────────────────────
+function stages(){
+  const next=S.lessonCount+1,c=ctx();
+  return[
+    {id:'★',badge:'один раз',bam:false,sit:false,
+     name:'Правила игры',desc:'Первый промпт — отправь один раз в начало чата',
+     tip:'После этого все занятия веди в том же диалоге.',
+     text:`Ты мой персональный преподаватель английского для ${G()}, мой уровень — ${S.level}. Мы будем заниматься в этом же чате каждый день по 30 минут, поэтому ты должен помнить весь ход занятий внутри этого диалога.\n\nПравила на весь курс:\n1. Каждое занятие начинай с проверки: 3–5 слов или фраз из прошлого занятия.\n2. В ролевой игре отвечай только в роли, не прерывайся на исправления.\n3. После каждого моего сообщения в ролевой игре, если были ошибки, добавляй блок: "📝 Лучше сказать: [вариант] — потому что [причина]". Не смешивай с репликой персонажа.\n4. В конце занятия (когда напишу "стоп") дай саммари: что прошли, новые слова с переводом и примером, повторяющиеся ошибки.\n5. Раз в 7 занятий делай тест на 10 вопросов, давай результат в процентах.\n6. Будь честен в оценке прогресса. Если материал не закреплён — скажи прямо, не приукрашивай.\n\nПодтверди правила и предложи тему для первого занятия.`},
+    {id:1,badge:'1–3 раза',bam:false,sit:false,
+     name:'Разминка словами',desc:'Базовая лексика без давления — для самых первых дней',
+     tip:'Используй 2–3 раза в начале, дальше переходи к ролевым диалогам.',
+     text:`Занятие ${next}. Я только начинаю учить английский (уровень: ${S.level}), цель — ${G()}. Дай 8 самых полезных слов и фраз для старта в теме: ${I()}. Для каждого — перевод, транскрипция простыми буквами (не IPA) и короткий пример. Не больше одного правила грамматики за раз. После списка задай 3 вопроса и жди ответов.`},
+    {id:2,badge:'каждый день',bam:false,sit:true,
+     name:'Ролевой диалог',desc:'Живое общение в конкретной ситуации',
+     tip:'Меняй ситуацию каждый день — нажми 🎲 для нового сценария под твою цель.',
+     text:`Занятие ${next}. Сначала проверь, что я помню с прошлого раза.${c} Потом разыграем диалог: [SITUATION]. Ты — собеседник. Говори естественно, со сленгом и сокращениями, отвечай только в роли. Ошибки фиксируй в конце каждого моего сообщения отдельным блоком "📝 Лучше сказать", не ломая диалог.`},
+    {id:3,badge:'через день',bam:false,sit:false,
+     name:'Погружение через интерес',desc:'Учим язык через тему, которая реально цепляет',
+     tip:'Чередуй с ролевыми диалогами — так словарный запас растёт быстрее.',
+     text:`Занятие ${next}. Сегодня тема — ${I()}.${c} Дай текст 150–200 слов на эту тему на английском, с 5–7 новыми словами, выдели жирным. После я перескажу своими словами — дай попробовать сначала, потом исправь ошибки и предложи синонимы.`},
+    {id:4,badge:'конец занятия',bam:true,sit:false,
+     name:'Закрытие занятия',desc:'Саммари — скопируй ответ модели в Журнал выше',
+     tip:'Скопируй ответ в поле «Последнее саммари» в Журнале — так следующее занятие автоматически получит контекст.',
+     text:`Стоп, конец занятия ${next}. Дай саммари: что прошли, новые слова (перевод, транскрипция, пример, мнемоника), повторяющиеся ошибки. Если ошибку не делал 3 занятия подряд — отметь как закреплённую. Если прогресса по пункту нет — скажи прямо.`},
+    {id:5,badge:'раз в 7 занятий',bam:false,sit:false,
+     name:'Еженедельный тест',desc:'Замер прогресса — результат занеси в Журнал',
+     tip:'После теста запиши процент в «Историю тестов» в Журнале.',
+     text:`Сегодня тест (занятие ${next}).${c} Составь 10 вопросов по пройденной лексике — смесь: перевод, пропуск, выбор, мини-реплика. После ответов — результат в процентах и 2–3 темы на повторение.`},
+    {id:6,badge:'финал',bam:false,sit:false,
+     name:'Подготовка к событию',desc:'Перед настоящим разговором — за 5–7 дней',
+     tip:'Запускай заблаговременно, чтобы успеть отрепетировать несколько раз.',
+     text:`Через несколько дней у меня ${E()}.${c} Помоги подготовиться: 1) 15–20 ключевых фраз; 2) три вероятных вопроса от собеседника с хорошими ответами; 3) чек-лист "если не понял" и "как вежливо переспросить". В конце — короткая репетиция.`}
+  ];
+}
+
+// ─── RENDER PATH ─────────────────────────────────────────
+function render(){
+  const container=document.getElementById('path');
+  const openSet=new Set();
+  container.querySelectorAll('.stage.open').forEach(el=>openSet.add(el.dataset.idx));
+  container.innerHTML='';
+  const data=stages();
+  data.forEach((s,idx)=>{
+    const isOpen=openSet.size?openSet.has(String(idx)):idx===0;
+    const promptText=s.sit?s.text.replace('[SITUATION]',S.situation||randomSit('')):s.text;
+    const el=document.createElement('article');
+    el.className='stage'+(isOpen?' open':'');
+    el.dataset.idx=String(idx);
+    el.setAttribute('role','listitem');
+    const headId=`sh-${idx}`,bodyId=`sb-${idx}`;
+    el.innerHTML=`
+      <div class="stage-node" aria-hidden="true">${esc(String(s.id))}</div>
+      <div class="stage-card">
+        <button type="button" class="stage-head" id="${headId}"
+          aria-expanded="${isOpen}" aria-controls="${bodyId}"
+          aria-label="Ступень ${esc(String(s.id))}: ${esc(s.name)} — ${esc(s.badge)}">
+          <div class="s-left">
+            <span class="s-name">${esc(s.name)}</span>
+            <span class="s-desc">${esc(s.desc)}</span>
+          </div>
+          <span class="badge${s.bam?' am':''}">${esc(s.badge)}</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke="#8c91a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="s-body" id="${bodyId}" role="region" aria-labelledby="${headId}">
+          <div class="s-inner">
+            ${s.sit?`<div class="sit-box">
+              <div class="sit-text"><b>Ситуация для диалога:</b>${esc(S.situation||'')}</div>
+              <button type="button" class="spin-btn" aria-label="Случайная ситуация">🎲</button>
+            </div>`:''}
+            <div class="prompt-block" tabindex="0" aria-label="Текст промпта">
+              <code>${esc(promptText)}</code>
+            </div>
+            <div class="p-actions">
+              <button type="button" class="copy-btn" aria-label="Скопировать промпт ${esc(s.name)}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Скопировать
+              </button>
+            </div>
+            <p class="s-tip${s.bam?' am':''}">${esc(s.tip)}</p>
+          </div>
+        </div>
+      </div>`;
+    container.appendChild(el);
+
+    const head=el.querySelector('.stage-head');
+    head.addEventListener('click',()=>{
+      const opening=!el.classList.contains('open');
+      el.classList.toggle('open',opening);
+      head.setAttribute('aria-expanded',String(opening));
+    });
+
+    el.querySelector('.copy-btn').addEventListener('click',e=>{
+      e.stopPropagation();
+      navigator.clipboard.writeText(promptText).then(()=>{
+        const b=el.querySelector('.copy-btn');const orig=b.innerHTML;
+        b.classList.add('copied');b.innerHTML='Скопировано ✓';
+        toast('Промпт скопирован ✓','success',1500);
+        setTimeout(()=>{b.classList.remove('copied');b.innerHTML=orig;},1600);
+      }).catch(()=>toast('Не удалось скопировать','error'));
+    });
+
+    if(s.sit){
+      el.querySelector('.spin-btn').addEventListener('click',e=>{
+        e.stopPropagation();
+        const btn=e.currentTarget;
+        btn.classList.add('anim');setTimeout(()=>btn.classList.remove('anim'),300);
+        S.situation=randomSit(S.situation);
+        persist();render();
+        setTimeout(()=>{
+          const all=document.querySelectorAll('.stage');
+          if(all[idx])all[idx].classList.add('open');
+        },10);
+      });
+    }
+  });
+}
+
+// ─── PREP PROMPTS ────────────────────────────────────────
+const PREP=[
+  {
+    id:1,
+    name:'Разрушитель кривой обучения',
+    when:'Когда только начинаешь и не знаешь с чего',
+    field:'навык',
+    placeholder:'английский язык',
+    text:(v)=>`Ты — преподаватель, у которого есть всего 4 часа со мной, и больше мы никогда не увидимся. Твоя единственная цель — сделать меня функциональным в ${v||'[НАВЫК]'} до того, как время закончится.\n\nНе давай мне теорию без практического применения. Не давай мне список.\n\nСкажи: что учить в первую очередь, что полностью игнорировать и какое упражнение, если я сделаю его один раз, уже поставит меня впереди 70% людей, которые изучают это месяцами.`
+  },
+  {
+    id:2,
+    name:'Симулятор реальных ошибок',
+    when:'Когда хочешь понять что-то через практику, а не теорию',
+    field:'понятие',
+    placeholder:'артикли в английском',
+    text:(v)=>`Не объясняй мне ${v||'[ПОНЯТИЕ]'}.\n\nПомести меня сразу в реальную ситуацию, где мне пришлось бы это применить и где я, скорее всего, ошибусь.\n\nКогда я ошибусь — не давай мне ответ. Задай вопрос, который заставит меня самому найти, где сломана моя логика.\n\nДавай ответ только после того, как я попробую хотя бы два раза.\n\nПовторяй этот цикл, пока я не начну делать правильно без раздумий.`
+  },
+  {
+    id:3,
+    name:'Переводчик с «непонятного»',
+    when:'Когда прочитал и не понял — объясни через суть',
+    field:'материал',
+    placeholder:'[вставь непонятный текст или тему]',
+    text:(v)=>`Этот материал мне непонятен:\n\n${v||'[ВСТАВЬ МАТЕРИАЛ СЮДА]'}\n\nПрежде чем объяснять, скажи: какая ОДНА фраза, если я её пойму, заставит всё остальное стать понятным само собой?\n\nОбъясни сначала только эту фразу. Используй бытовую аналогию, без технических терминов.\n\nПотом задай мне 3 вопроса, на которые сможет ответить только тот, кто действительно понял. Не продолжай, пока я не пройду все три.`
+  },
+  {
+    id:4,
+    name:'Архитектор личного плана',
+    when:'Когда нужен план под конкретный результат, а не абстрактное «выучить»',
+    field:'цель',
+    placeholder:'свободно разговаривать на деловые темы через 3 месяца',
+    text:(v)=>`Моя настоящая цель — ${v||'[ЦЕЛЬ]'}.\n\nЭто не «выучить английский вообще». Это достичь конкретного результата в конкретный срок.\n\nЯ уже умею: [ЧТО Я УЖЕ ЗНАЮ].\n\nНа основе этого собери мне план обучения на 7 дней. Каждый день должен включать: одну задачу, которая укладывается в 45 минут, чёткий критерий чтобы я понял сделал ли я её правильно, и что НЕ делать в этот день чтобы не терять время.\n\nЕсли весь план не ведёт меня к цели — пересобери его, пока не приведёт.`
+  },
+  {
+    id:5,
+    name:'Детектор скрытых пробелов',
+    when:'Когда кажется что уже знаешь — проверь это',
+    field:'навык',
+    placeholder:'базовая грамматика английского',
+    text:(v)=>`Мне кажется, что я уже владею ${v||'[НАВЫК]'}.\n\nХочу, чтобы ты доказал, что я ошибаюсь.\n\nЗадай мне 5 вопросов, которые кажутся простыми, но вскрывают пробелы того, кто никогда не копал по-настоящему глубоко.\n\nНа каждый мой ответ говори: что он выдаёт о том, чего всё ещё не хватает в моей базе.\n\nНе жалей меня. Если я отвечаю поверхностно — скажи прямо.`
+  },
+  {
+    id:6,
+    name:'Метод Фейнмана по принуждению',
+    when:'Когда хочешь проверить насколько реально понял тему',
+    field:'тема',
+    placeholder:'времена в английском',
+    text:(v)=>`Я только что изучил ${v||'[ТЕМА]'}.\n\nСейчас я объясню, что я понял, как будто ты — 10-летний ребёнок.\n\nПока я объясняю — останавливай меня каждый раз, когда я использую термин не зная что он значит, пропускаю шаг в рассуждении или упрощаю настолько, что получается неверно.\n\nВ конце скажи мне точно, что эти ошибки выдают о том, что ещё не уложилось у меня в голове.`
+  }
+];
+
+function renderPrep(){
+  const container=document.getElementById('prepList');
+  container.innerHTML=PREP.map((p,i)=>`
+    <div class="prep-item" id="prep-${i}">
+      <button type="button" class="prep-head" aria-expanded="false" aria-controls="prep-body-${i}"
+        aria-label="Техника ${p.id}: ${esc(p.name)}">
+        <div class="prep-left">
+          <span class="prep-num">${p.id}</span>
+          <div class="prep-info">
+            <span class="prep-name">${esc(p.name)}</span>
+            <span class="prep-when">${esc(p.when)}</span>
+          </div>
+        </div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" stroke="#8c91a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="prep-body hidden" id="prep-body-${i}" role="region">
+        <div class="prep-inner">
+          <div class="prep-field">
+            <label for="prep-in-${i}" class="prep-field-label">Подставь своё значение для <b>[${esc(p.field.toUpperCase())}]</b>:</label>
+            <input type="text" id="prep-in-${i}" class="prep-input" data-idx="${i}"
+              placeholder="${esc(p.placeholder)}" aria-label="Значение для подстановки в промпт">
+          </div>
+          <div class="prompt-block" tabindex="0" aria-label="Текст промпта">
+            <code id="prep-code-${i}">${esc(p.text(''))}</code>
+          </div>
+          <div class="p-actions">
+            <button type="button" class="copy-btn prep-copy" data-idx="${i}" aria-label="Скопировать промпт ${esc(p.name)}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              Скопировать
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('<div style="height:1px;background:var(--line);margin:0;"></div>');
+
+  // events
+  PREP.forEach((_,i)=>{
+    const item=document.getElementById(`prep-${i}`);
+    const head=item.querySelector('.prep-head');
+    const body=document.getElementById(`prep-body-${i}`);
+    head.addEventListener('click',()=>{
+      const open=body.classList.contains('hidden');
+      body.classList.toggle('hidden',!open);
+      head.setAttribute('aria-expanded',String(open));
+      item.querySelector('.chev').style.transform=open?'rotate(180deg)':'rotate(0deg)';
+    });
+    const inp=document.getElementById(`prep-in-${i}`);
+    inp.addEventListener('input',e=>{
+      document.getElementById(`prep-code-${i}`).textContent=PREP[i].text(e.target.value.trim());
+    });
+    item.querySelector('.prep-copy').addEventListener('click',e=>{
+      e.stopPropagation();
+      const text=PREP[i].text(inp.value.trim());
+      navigator.clipboard.writeText(text).then(()=>{
+        const b=item.querySelector('.prep-copy');const orig=b.innerHTML;
+        b.classList.add('copied');b.innerHTML='Скопировано ✓';
+        toast('Промпт скопирован ✓','success',1500);
+        setTimeout(()=>{b.classList.remove('copied');b.innerHTML=orig;},1600);
+      }).catch(()=>toast('Не удалось скопировать','error'));
+    });
+  });
+}
+
+// ─── INIT ────────────────────────────────────────────────
+function initUI(){
+  document.getElementById('goal').value=S.goal;
+  document.getElementById('interest').value=S.interest;
+  document.getElementById('event').value=S.event;
+  document.querySelectorAll('.lvl-btn').forEach(b=>{
+    const active=b.dataset.level===S.level;
+    b.classList.toggle('on',active);
+    b.setAttribute('aria-pressed',String(active));
+  });
+  document.getElementById('summaryBox').value=S.lastSummary;
+  if(!S.situation)S.situation=randomSit('');
+  if(S.prepVisited) document.getElementById('prepNudge').classList.add('hidden');
+  validateFields();
+  updateProgress();renderTests();renderPrep();render();
+  if(!S.onboarded)openModal('onboard');
+}
+
+// ─── TABS ────────────────────────────────────────────────
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target=btn.getAttribute('aria-controls');
+    document.querySelectorAll('.tab').forEach(t=>{
+      t.classList.remove('active');
+      t.setAttribute('aria-selected','false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    document.getElementById(target).classList.remove('hidden');
+    if(target==='panel-prep'){
+      document.getElementById('prepNudge').classList.add('hidden');
+      S.prepVisited=true;
+      persist();
+    }
+  });
+});
+
+loadAll();
+</script>
+</body>
+</html>
