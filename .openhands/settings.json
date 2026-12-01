@@ -7,7 +7,6 @@
       "Write(тесты/**)",
       "Write(сборка/**)",
       "Write(docs/**)",
-      "Write(отчёты/**)",
       "Write(tools/**)",
       "Write(.agents/**)",
       "Bash(python check.py*)",
@@ -18,13 +17,21 @@
       "Bash(python tools/serve.py*)",
       "Bash(node тесты/*.test.js)",
       "Bash(python tools/publish.py*)",
-      "Bash(python tools/github_setup.py*)"
+      "Bash(python tools/github_setup.py*)",
+      "Write(AGENTS.md)",
+      "Write(README.md)",
+      "Write(*.py)",
+      "Write(.openhands/**)",
+      "Write(.github/**)",
+      "Bash(python tools/verify.py*)"
     ],
     "deny": [
       "Write(.env)",
       "Write(материалы/**)",
       "Bash(git push --force*)",
-      "Bash(git push --delete*)"
+      "Bash(git push --delete*)",
+      "Write(AGENTS.local.md)",
+      "Write(.openhands/settings.local.json)"
     ]
   },
   "model": {

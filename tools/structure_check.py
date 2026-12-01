@@ -29,6 +29,7 @@ import консоль
     ".openhands/agents",
     ".openhands/hooks",
     ".agents/skills",
+    ".github",
     "content",
     "src/core",
     "src/ui",
@@ -61,6 +62,7 @@ import консоль
     ".openhands/hooks.json",
     ".openhands/hooks/validate-bash.ps1",
     ".openhands/hooks/validate-write.ps1",
+    ".github/workflows/verify.yml",
     ".agents/skills/lesson-builder/SKILL.md",
     ".agents/skills/content-check/SKILL.md",
     ".agents/skills/ai-provider/SKILL.md",
@@ -265,10 +267,38 @@ def проверить_имена():
                         ошибки.append(запись)
 
 
+def проверить_ci():
+    """Гейт на GitHub — часть схемы: если workflow перестанет звать verify.py, проект тихо поедет."""
+    относительный = ".github/workflows/verify.yml"
+    if not есть(относительный):
+        return
+    with open(os.path.join(КОРЕНЬ, относительный), encoding="utf-8") as файл:
+        текст = файл.read()
+    if "tools/verify.py" not in текст:
+        ошибки.append("verify.yml: workflow не запускает python tools/verify.py")
+    if "windows-latest" not in текст:
+        замечания.append("verify.yml: не windows-latest — хуки на PowerShell в CI не проверятся")
+
+
+def проверить_команды():
+    """Команды из AGENTS.md раздел 0 должны быть разрешены в settings.json, иначе агент упрётся в отказ."""
+    данные, ошибка = прочитать_json(".openhands/settings.json")
+    if ошибка:
+        return
+    разрешено = " ".join(данные.get("permissions", {}).get("allow", []))
+    for команда in ("check.py", "build.py", "test.py", "tools/verify.py",
+                    "tools/smoke.py", "tools/serve.py", "tools/publish.py",
+                    "tools/github_setup.py"):
+        if f"python {команда}" not in разрешено:
+            ошибки.append(f"settings.json: команда «python {команда}» не разрешена, а описана в AGENTS.md")
+
+
 def main():
     кратко = "--brief" in sys.argv[1:]
     проверить_узлы()
     проверить_settings()
+    проверить_ci()
+    проверить_команды()
     проверить_заголовки(".openhands/agents", ["роль"])
     проверить_заголовки(".openhands/commands", ["команда", "что делает"])
     проверить_хуки()

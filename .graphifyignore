@@ -1,0 +1,9 @@
+# Что не нужно в графе кода: личное, разовое, результат сборки и данные без символов.
+материалы/
+пробы/
+отчёты/
+сборка/
+graphify-out/
+AGENTS.local.md
+.openhands/settings.local.json
+content/
